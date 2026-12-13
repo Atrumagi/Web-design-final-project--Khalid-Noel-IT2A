@@ -2,3 +2,4 @@
 /.env
 /.env.*
 !/config/database.local.example.php
+/sentinel-academy-upload.zip
