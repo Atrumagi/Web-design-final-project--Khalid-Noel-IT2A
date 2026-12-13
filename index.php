@@ -33,6 +33,54 @@ require __DIR__ . '/includes/header.php';
     </div>
 </section>
 
+<section class="career-section" aria-labelledby="career-heading">
+    <div class="container career-grid">
+        <div class="career-copy reveal">
+            <p class="eyebrow"><span></span> Career pathways</p>
+            <h2 id="career-heading">Turn your training into a career.</h2>
+            <p>Explore roles you could grow into through practical cybersecurity skills, continuous learning, and real-world experience.</p>
+            <div class="career-tabs" role="tablist" aria-label="Cybersecurity careers">
+                <button class="career-tab active" type="button" role="tab" aria-selected="true" aria-controls="career-detail" data-career="0">
+                    <span>01</span> Ethical Hacker
+                </button>
+                <button class="career-tab" type="button" role="tab" aria-selected="false" aria-controls="career-detail" data-career="1">
+                    <span>02</span> Digital Forensics Analyst
+                </button>
+                <button class="career-tab" type="button" role="tab" aria-selected="false" aria-controls="career-detail" data-career="2">
+                    <span>03</span> Chief Information Security Officer
+                </button>
+                <button class="career-tab" type="button" role="tab" aria-selected="false" aria-controls="career-detail" data-career="3">
+                    <span>04</span> Cybersecurity Architect
+                </button>
+            </div>
+        </div>
+        <div class="career-display reveal">
+            <div class="career-radar" aria-hidden="true">
+                <span class="radar-ring ring-one"></span>
+                <span class="radar-ring ring-two"></span>
+                <span class="radar-sweep"></span>
+                <span class="radar-dot dot-one"></span>
+                <span class="radar-dot dot-two"></span>
+                <span class="radar-dot dot-three"></span>
+            </div>
+            <article id="career-detail" class="career-detail" role="tabpanel" aria-live="polite">
+                <div class="career-detail-head">
+                    <span class="career-index">01 / 04</span>
+                    <span class="career-status">High demand</span>
+                </div>
+                <h3>Ethical Hacker</h3>
+                <p>Find vulnerabilities before attackers do by testing systems, networks, and applications legally and responsibly.</p>
+                <div class="career-skills">
+                    <span>Penetration testing</span>
+                    <span>Network security</span>
+                    <span>Web security</span>
+                </div>
+                <a class="text-link" href="contact.php?interest=defensive-operations">Explore the pathway &rarr;</a>
+            </article>
+        </div>
+    </div>
+</section>
+
 <section class="section">
     <div class="container">
         <div class="section-heading reveal">

@@ -101,4 +101,61 @@
             }
         });
     });
+
+    const careers = [
+        { title: 'Ethical Hacker', status: 'High demand', description: 'Find vulnerabilities before attackers do by testing systems, networks, and applications legally and responsibly.', skills: ['Penetration testing', 'Network security', 'Web security'] },
+        { title: 'Digital Forensics Analyst', status: 'Investigative', description: 'Investigate incidents by preserving evidence, examining digital devices, and reconstructing how security events happened.', skills: ['Evidence handling', 'Malware analysis', 'Incident response'] },
+        { title: 'Chief Information Security Officer', status: 'Leadership', description: 'Lead an organization’s security strategy, risk decisions, compliance programs, and executive reporting.', skills: ['Risk strategy', 'Governance', 'Business leadership'] },
+        { title: 'Cybersecurity Architect', status: 'Strategic', description: 'Design secure systems and defensive architectures that protect applications, data, cloud platforms, and users.', skills: ['Security design', 'Cloud security', 'Zero trust'] }
+    ];
+
+    const careerTabs = document.querySelectorAll('.career-tab');
+    const careerDetail = document.querySelector('.career-detail');
+    let careerTimer = null;
+    let activeCareer = 0;
+
+    function showCareer(index, userInitiated = false) {
+        if (!careerDetail) return;
+        activeCareer = index;
+        const career = careers[index];
+
+        careerTabs.forEach((tab, tabIndex) => {
+            const active = tabIndex === index;
+            tab.classList.toggle('active', active);
+            tab.setAttribute('aria-selected', String(active));
+        });
+
+        careerDetail.classList.remove('career-switch');
+        void careerDetail.offsetWidth;
+        careerDetail.innerHTML =
+            '<div class="career-detail-head">' +
+                '<span class="career-index">0' + (index + 1) + ' / 04</span>' +
+                '<span class="career-status">' + career.status + '</span>' +
+            '</div>' +
+            '<h3>' + career.title + '</h3>' +
+            '<p>' + career.description + '</p>' +
+            '<div class="career-skills">' +
+                career.skills.map((skill) => '<span>' + skill + '</span>').join('') +
+            '</div>' +
+            '<a class="text-link" href="contact.php?interest=defensive-operations">Explore the pathway &rarr;</a>';
+        careerDetail.classList.add('career-switch');
+
+        if (userInitiated && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) restartCareerTimer();
+    }
+
+    function restartCareerTimer() {
+        if (careerTimer) window.clearInterval(careerTimer);
+        careerTimer = window.setInterval(() => {
+            showCareer((activeCareer + 1) % careers.length);
+        }, 4500);
+    }
+
+    if (careerTabs.length && careerDetail) {
+        careerTabs.forEach((tab) => {
+            tab.addEventListener('click', () => showCareer(Number(tab.dataset.career), true));
+        });
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            restartCareerTimer();
+        }
+    }
 })();
