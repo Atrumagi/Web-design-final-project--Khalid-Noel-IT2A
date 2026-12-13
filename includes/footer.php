@@ -14,6 +14,7 @@
             <h2>Explore</h2>
             <a href="about.php">About us</a>
             <a href="services.php">Training programs</a>
+            <a href="learning-lab.php">Interactive Learning Lab</a>
             <a href="contact.php">Contact</a>
         </div>
         <div>

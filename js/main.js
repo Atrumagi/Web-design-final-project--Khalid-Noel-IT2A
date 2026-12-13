@@ -162,4 +162,241 @@
             restartCareerTimer();
         }
     }
+
+    const lab = document.querySelector('.lab-progress');
+    if (lab) {
+        const storageKey = 'sentinelAcademyLabProgress';
+        const activities = ['career', 'phishing', 'readiness'];
+        const progress = { career: false, phishing: false, readiness: false };
+        const storageStatus = document.querySelector('[data-storage-status]');
+        let storageAvailable = true;
+
+        try {
+            const saved = JSON.parse(window.localStorage.getItem(storageKey) || '{}');
+            activities.forEach((activity) => {
+                progress[activity] = saved[activity] === true;
+            });
+        } catch (error) {
+            storageAvailable = false;
+            if (storageStatus) storageStatus.textContent = 'Browser storage is unavailable; progress will last only for this visit.';
+            console.warn('Learning Lab progress could not be loaded from browser storage.', error);
+        }
+
+        function renderProgress() {
+            const completed = activities.filter((activity) => progress[activity]).length;
+            const count = document.querySelector('#progress-count');
+            const fill = document.querySelector('#progress-fill');
+            const track = document.querySelector('.progress-track');
+
+            if (count) count.textContent = String(completed);
+            if (fill) fill.style.width = (completed / activities.length * 100) + '%';
+            if (track) track.setAttribute('aria-valuenow', String(completed));
+            document.querySelectorAll('[data-badge]').forEach((badge) => {
+                const unlocked = progress[badge.dataset.badge] === true;
+                badge.classList.toggle('unlocked', unlocked);
+                badge.setAttribute('aria-label', badge.textContent.trim() + ' badge, ' + (unlocked ? 'earned' : 'locked'));
+            });
+        }
+
+        function completeActivity(activity) {
+            if (!activities.includes(activity)) return;
+            progress[activity] = true;
+            renderProgress();
+            if (storageAvailable) {
+                try {
+                    window.localStorage.setItem(storageKey, JSON.stringify(progress));
+                } catch (error) {
+                    storageAvailable = false;
+                    if (storageStatus) storageStatus.textContent = 'Browser storage is unavailable; progress will last only for this visit.';
+                    console.warn('Learning Lab progress could not be saved to browser storage.', error);
+                }
+            }
+        }
+
+        renderProgress();
+
+        const quiz = document.querySelector('[data-career-quiz]');
+        if (quiz) {
+            const questions = Array.from(quiz.querySelectorAll('.quiz-question'));
+            const stepLabel = quiz.querySelector('[data-quiz-step]');
+            const result = quiz.querySelector('[data-quiz-result]');
+            const restart = quiz.querySelector('.quiz-restart');
+            const answers = [];
+            let questionIndex = 0;
+
+            function showQuestion(index) {
+                questionIndex = index;
+                questions.forEach((question, itemIndex) => {
+                    question.hidden = itemIndex !== index;
+                    question.querySelectorAll('.quiz-option').forEach((option) => {
+                        option.classList.remove('selected');
+                        option.setAttribute('aria-pressed', 'false');
+                        option.disabled = false;
+                    });
+                });
+                if (stepLabel) stepLabel.textContent = 'Question ' + (index + 1) + ' of ' + questions.length;
+            }
+
+            function showQuizResult() {
+                const tally = { investigate: 0, build: 0, defend: 0 };
+                answers.forEach((answer) => { tally[answer] += 1; });
+                const winner = Object.keys(tally).reduce((best, category) => tally[category] > tally[best] ? category : best, 'investigate');
+                const matches = {
+                    investigate: {
+                        title: 'Digital Forensics Analyst',
+                        text: 'You enjoy connecting clues and explaining what happened. Explore digital investigations, evidence handling, and incident response.',
+                        skills: ['Digital forensics', 'Evidence analysis', 'Incident response']
+                    },
+                    build: {
+                        title: 'Cybersecurity Architect',
+                        text: 'You like designing and improving systems. Explore secure architecture, cloud security, and security engineering.',
+                        skills: ['Secure design', 'Cloud security', 'Systems thinking']
+                    },
+                    defend: {
+                        title: 'SOC Analyst',
+                        text: 'You are drawn to monitoring and quick decisions. Explore threat detection, alert triage, and defensive operations.',
+                        skills: ['Threat monitoring', 'Alert triage', 'Team response']
+                    }
+                };
+                const match = matches[winner];
+                result.replaceChildren();
+                const title = document.createElement('h4');
+                title.textContent = 'Your starting match: ' + match.title;
+                const description = document.createElement('p');
+                description.textContent = match.text;
+                const skillList = document.createElement('ul');
+                match.skills.forEach((skill) => {
+                    const item = document.createElement('li');
+                    item.textContent = skill;
+                    skillList.appendChild(item);
+                });
+                const programLink = document.createElement('a');
+                programLink.className = 'text-link';
+                programLink.href = 'services.php';
+                programLink.textContent = 'Explore training programs →';
+                result.append(title, description, skillList, programLink);
+                result.hidden = false;
+                questions.forEach((question) => { question.hidden = true; });
+                if (stepLabel) stepLabel.hidden = true;
+                restart.hidden = false;
+                completeActivity('career');
+            }
+
+            questions.forEach((question, index) => {
+                question.querySelectorAll('.quiz-option').forEach((option) => {
+                    option.setAttribute('aria-pressed', 'false');
+                    option.addEventListener('click', () => {
+                        answers[index] = option.dataset.value;
+                        question.querySelectorAll('.quiz-option').forEach((other) => {
+                            const selected = other === option;
+                            other.classList.toggle('selected', selected);
+                            other.setAttribute('aria-pressed', String(selected));
+                            other.disabled = true;
+                        });
+                        window.setTimeout(() => {
+                            if (index + 1 < questions.length) showQuestion(index + 1);
+                            else showQuizResult();
+                        }, 220);
+                    });
+                });
+            });
+
+            restart.addEventListener('click', () => {
+                answers.length = 0;
+                result.replaceChildren();
+                result.hidden = true;
+                restart.hidden = true;
+                if (stepLabel) stepLabel.hidden = false;
+                showQuestion(0);
+            });
+            showQuestion(questionIndex);
+        }
+
+        const phishingActions = document.querySelector('[data-phishing-actions]');
+        const phishingFeedback = document.querySelector('[data-phishing-feedback]');
+        const phishingRetry = document.querySelector('[data-phishing-retry]');
+        if (phishingActions && phishingFeedback && phishingRetry) {
+            phishingActions.querySelectorAll('[data-phishing-answer]').forEach((button) => {
+                button.addEventListener('click', () => {
+                    const correct = button.dataset.phishingAnswer === 'phishing';
+                    phishingFeedback.classList.toggle('incorrect', !correct);
+                    phishingFeedback.textContent = correct
+                        ? 'Correct — this fictional message has warning signs: an unfamiliar sender domain, pressure to act quickly, and a request to confirm sensitive account details. Verify unexpected requests through a known, trusted channel.'
+                        : 'Not quite. Look for an unfamiliar sender domain, urgency, and a request to confirm sensitive details. These clues make it safer to verify the request through a known channel.';
+                    phishingFeedback.hidden = false;
+                    phishingRetry.hidden = false;
+                    phishingActions.querySelectorAll('button').forEach((answerButton) => {
+                        answerButton.disabled = true;
+                    });
+                    if (correct) completeActivity('phishing');
+                });
+            });
+
+            phishingRetry.addEventListener('click', () => {
+                phishingFeedback.hidden = true;
+                phishingFeedback.classList.remove('incorrect');
+                phishingRetry.hidden = true;
+                phishingActions.querySelectorAll('button').forEach((answerButton) => {
+                    answerButton.disabled = false;
+                });
+            });
+        }
+
+        const readinessList = document.querySelector('[data-readiness-list]');
+        const readinessResult = document.querySelector('[data-readiness-result]');
+        const readinessSubmit = document.querySelector('[data-readiness-submit]');
+        if (readinessList && readinessResult && readinessSubmit) {
+            readinessSubmit.addEventListener('click', () => {
+                const items = Array.from(readinessList.querySelectorAll('.readiness-item'));
+                const unanswered = items.filter((item) => !item.querySelector('input:checked'));
+                if (unanswered.length) {
+                    unanswered[0].querySelector('input').focus();
+                    readinessResult.textContent = 'Please answer all ' + items.length + ' statements to see your snapshot.';
+                    readinessResult.hidden = false;
+                    return;
+                }
+
+                const yesCount = items.filter((item) => item.querySelector('input:checked').value === 'yes').length;
+                const percentage = Math.round((yesCount / items.length) * 100);
+                const recommendations = items
+                    .filter((item) => item.querySelector('input:checked').value === 'no')
+                    .map((item) => item.querySelector('legend').textContent);
+
+                readinessResult.replaceChildren();
+                const heading = document.createElement('h4');
+                heading.textContent = 'Readiness snapshot: ' + percentage + '%';
+                const summary = document.createElement('p');
+                summary.textContent = yesCount === items.length
+                    ? 'Great foundation. Keep reviewing these practices as your team and technology change.'
+                    : 'You have ' + yesCount + ' of ' + items.length + ' practices in place. Consider prioritizing these next steps:';
+                readinessResult.append(heading, summary);
+
+                if (recommendations.length) {
+                    const list = document.createElement('ul');
+                    recommendations.forEach((recommendation) => {
+                        const item = document.createElement('li');
+                        item.textContent = recommendation;
+                        list.appendChild(item);
+                    });
+                    readinessResult.appendChild(list);
+                }
+
+                const reset = document.createElement('button');
+                reset.type = 'button';
+                reset.textContent = 'Retake check';
+                reset.addEventListener('click', () => {
+                    readinessList.querySelectorAll('input[type="radio"]').forEach((input) => {
+                        input.checked = false;
+                    });
+                    readinessResult.replaceChildren();
+                    readinessResult.hidden = true;
+                    readinessSubmit.hidden = false;
+                });
+                readinessResult.appendChild(reset);
+                readinessResult.hidden = false;
+                readinessSubmit.hidden = true;
+                completeActivity('readiness');
+            });
+        }
+    }
 })();

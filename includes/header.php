@@ -31,6 +31,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
             <a class="<?= $currentPage === 'index.php' ? 'active' : '' ?>" href="index.php">Home</a>
             <a class="<?= $currentPage === 'about.php' ? 'active' : '' ?>" href="about.php">About</a>
             <a class="<?= $currentPage === 'services.php' ? 'active' : '' ?>" href="services.php">Programs</a>
+            <a class="<?= $currentPage === 'learning-lab.php' ? 'active' : '' ?>" href="learning-lab.php">Learning Lab</a>
             <a class="<?= $currentPage === 'contact.php' ? 'active' : '' ?>" href="contact.php">Contact</a>
             <?php if (isLoggedIn()) : ?>
                 <?php if (isAdmin()) : ?>

@@ -11,6 +11,7 @@
     --success: #39ff88;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
 body { margin: 0; font-family: "DM Sans", Arial, sans-serif; color: var(--ink); background: var(--white); line-height: 1.6; }
 body.nav-open { overflow: hidden; }
@@ -108,6 +109,75 @@ img, svg { max-width: 100%; }
 @keyframes radarPulse { 50% { opacity: .35; transform: scale(.65); } }
 @keyframes careerSwitch { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes iconFloat { 50% { transform: translateY(-5px); box-shadow: 0 8px 34px rgba(57,255,136,.13); } }
+.lab-hero h1 em { color: var(--blue); font-style: normal; }
+.lab-progress-section { padding: 38px 0; background: #080d09; border-bottom: 1px solid var(--line); }
+.lab-progress { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: center; }
+.progress-copy h2, .lab-section-heading h2 { font-family: "Manrope", sans-serif; font-size: clamp(26px, 3vw, 36px); letter-spacing: -1.5px; line-height: 1.1; margin: 0 0 10px; }
+.progress-copy > p:last-child { color: var(--muted); font-size: 13px; margin: 0; }
+.progress-overview { display: grid; grid-template-columns: auto 1fr; gap: 12px 20px; align-items: center; }
+.progress-count { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+.progress-count strong { color: var(--blue); font-family: "Manrope", sans-serif; font-size: 28px; }
+.progress-count span { color: var(--muted); font-size: 11px; }
+.progress-track { height: 7px; background: #1a251d; border-radius: 99px; overflow: hidden; }
+.progress-track span { display: block; height: 100%; width: 0; background: var(--blue); border-radius: inherit; box-shadow: 0 0 12px rgba(57,255,136,.5); transition: width .4s ease; }
+.storage-status { grid-column: 1 / -1; color: #78857a; font-size: 10px; }
+.badge-row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+.achievement-badge { border: 1px solid var(--line); border-radius: 99px; color: #78857a; font-size: 10px; padding: 6px 10px; display: inline-flex; align-items: center; gap: 6px; transition: .25s; }
+.achievement-badge > span { font-size: 14px; }
+.achievement-badge.unlocked { color: var(--cyan); border-color: rgba(57,255,136,.36); background: rgba(57,255,136,.07); box-shadow: 0 0 16px rgba(57,255,136,.05); }
+.lab-section { padding: 76px 0 92px; }
+.lab-section-heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 28px; }
+.lab-estimate { color: var(--muted); font-size: 12px; }
+.lab-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.lab-card { min-width: 0; border: 1px solid var(--line); border-radius: 8px; background: linear-gradient(155deg, #0b110d, #070a08 70%); padding: 24px; box-shadow: 0 16px 36px rgba(0,0,0,.12); }
+.lab-card-top { display: flex; align-items: center; gap: 10px; }
+.lab-icon { width: 38px; height: 38px; display: grid; place-items: center; color: var(--blue); border: 1px solid rgba(57,255,136,.25); background: rgba(57,255,136,.06); border-radius: 50%; font-size: 19px; }
+.lab-kicker { color: var(--cyan); text-transform: uppercase; letter-spacing: 1.3px; font-size: 9px; font-weight: 800; }
+.lab-card h3 { font-family: "Manrope", sans-serif; font-size: 22px; line-height: 1.2; margin: 20px 0 8px; }
+.lab-card > p { min-height: 60px; color: var(--muted); font-size: 12px; margin: 0 0 20px; }
+.quiz-question h4 { font-size: 13px; margin: 12px 0; }
+.quiz-options { display: grid; gap: 8px; }
+.quiz-option { width: 100%; border: 1px solid var(--line); border-radius: 5px; background: #090e0a; color: #cbd6cc; text-align: left; padding: 10px 11px; cursor: pointer; font-size: 11px; line-height: 1.45; transition: .18s; }
+.quiz-option:hover, .quiz-option.selected { color: var(--ink); border-color: rgba(57,255,136,.55); background: rgba(57,255,136,.07); }
+.quiz-option:focus-visible, .career-tab:focus-visible, .phishing-actions button:focus-visible, .readiness-item label:focus-within { outline: 2px solid var(--blue); outline-offset: 3px; }
+.quiz-step { color: var(--muted); font-size: 10px; margin: 14px 0 0; }
+.quiz-result h4 { color: var(--blue); font-family: "Manrope", sans-serif; font-size: 20px; margin: 12px 0 5px; }
+.quiz-result p { color: var(--muted); font-size: 12px; }
+.quiz-result ul { color: var(--muted); font-size: 11px; padding-left: 18px; }
+.quiz-result .text-link { display: inline-block; font-size: 12px; margin-top: 5px; }
+.quiz-restart { margin-top: 12px; min-height: 40px; font-size: 11px; }
+.sample-email { position: relative; border: 1px solid #29362c; border-radius: 5px; background: #0c120e; padding: 14px; font-size: 11px; overflow: hidden; }
+.sample-email-head { display: flex; align-items: center; gap: 9px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+.mail-avatar { width: 29px; height: 29px; display: grid; place-items: center; border-radius: 50%; background: #203326; color: var(--cyan); font-weight: 800; }
+.sample-email-head strong, .sample-email-head small { display: block; }
+.sample-email-head small { color: var(--muted); font-size: 9px; }
+.sample-subject { font-weight: 800; color: #edf5ee; }
+.sample-email p:not(.sample-subject) { color: #aab8ad; }
+.fake-link { display: inline-flex; align-items: center; gap: 8px; background: rgba(57,255,136,.1); border: 1px dashed rgba(57,255,136,.45); color: var(--cyan); padding: 6px 9px; font-size: 10px; }
+.fictional-note { display: block; color: #718076; font-size: 8px; letter-spacing: 1.2px; margin-top: 13px; }
+.phishing-actions { display: flex; gap: 8px; margin-top: 13px; }
+.phishing-actions .button { flex: 1; min-height: 40px; padding: 8px; gap: 4px; font-size: 10px; }
+.button-outline { border: 1px solid var(--line); color: var(--ink); background: transparent; }
+.button-outline:hover { border-color: var(--blue); }
+.challenge-feedback { margin-top: 12px; border-left: 2px solid var(--blue); background: rgba(57,255,136,.05); padding: 10px; color: #c7d7c9; font-size: 11px; }
+.challenge-feedback.incorrect { border-color: #ff746b; background: rgba(255,116,107,.06); }
+.text-button { border: 0; background: transparent; color: var(--cyan); text-decoration: underline; cursor: pointer; padding: 10px 0 0; font-size: 11px; }
+.readiness-list { display: grid; gap: 10px; }
+.readiness-item { border: 0; border-bottom: 1px solid var(--line); padding: 0 0 9px; margin: 0; min-width: 0; }
+.readiness-item legend { color: #d3ded5; font-size: 11px; line-height: 1.45; padding: 0; margin-bottom: 6px; }
+.readiness-item label { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 10px; margin: 0 12px 0 0; cursor: pointer; }
+.readiness-item input { accent-color: var(--blue); width: 14px; height: 14px; margin: 0; }
+.readiness-list > .button { margin-top: 5px; width: 100%; min-height: 42px; font-size: 11px; }
+.readiness-result h4 { color: var(--blue); margin: 14px 0 4px; font-family: "Manrope", sans-serif; }
+.readiness-result p, .readiness-result ul { color: var(--muted); font-size: 11px; }
+.readiness-result ul { padding-left: 18px; }
+.readiness-result button { border: 0; padding: 0; background: transparent; color: var(--cyan); text-decoration: underline; cursor: pointer; font-size: 11px; }
+.lab-note-section { padding: 0 0 80px; }
+.lab-note { display: flex; align-items: center; gap: 16px; border: 1px solid var(--line); background: #090e0a; border-radius: 6px; padding: 18px 22px; }
+.lab-note-icon { flex: 0 0 28px; width: 28px; height: 28px; border: 1px solid rgba(57,255,136,.35); border-radius: 50%; display: grid; place-items: center; color: var(--cyan); font-family: Georgia, serif; font-weight: 700; }
+.lab-note p { flex: 1; color: var(--muted); font-size: 11px; margin: 0; }
+.lab-note p strong { color: var(--ink); }
+.lab-note .text-link { white-space: nowrap; font-size: 11px; }
 .section { padding: 100px 0; }
 .section-tint { background: var(--cream); }
 .section-heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 48px; }
@@ -225,6 +295,9 @@ details p { white-space: normal; margin: 8px 0; }
     .hero-visual { height: 390px; }
     .career-grid { grid-template-columns: 1fr; gap: 35px; }
     .career-display { min-height: 430px; }
+    .lab-progress { grid-template-columns: 1fr; gap: 22px; }
+    .lab-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lab-card:last-child { grid-column: 1 / -1; }
     .trust-grid { grid-template-columns: repeat(2, 1fr); padding: 20px 0; }
     .trust-grid span { grid-column: 1 / -1; text-align: center; }
     .trust-grid strong { border-left: 0; }
@@ -256,6 +329,14 @@ details p { white-space: normal; margin: 8px 0; }
     .career-copy h2 { letter-spacing: -2px; }
     .career-radar { width: 320px; height: 320px; }
     .career-detail { width: calc(100% - 28px); min-height: 290px; }
+    .lab-section { padding: 58px 0 70px; }
+    .lab-section-heading { align-items: start; flex-direction: column; gap: 8px; }
+    .lab-cards { grid-template-columns: 1fr; }
+    .lab-card:last-child { grid-column: auto; }
+    .progress-overview { grid-template-columns: 1fr; gap: 8px; }
+    .badge-row { grid-column: auto; }
+    .lab-note { align-items: flex-start; flex-wrap: wrap; }
+    .lab-note .text-link { margin-left: 44px; }
     .section { padding: 72px 0; }
     .section-heading h2, .story-card h2, .contact-details h2 { letter-spacing: -1.7px; }
     .story-card { min-height: 320px; padding: 32px; }
