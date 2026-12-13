@@ -6,10 +6,22 @@ declare(strict_types=1);
  * Update these values for a hosting provider when deploying.
  * PDO is used with prepared statements to prevent SQL injection.
  */
-$dbHost = getenv('DB_HOST') ?: '127.0.0.1';
-$dbName = getenv('DB_NAME') ?: 'sentinel_academy';
-$dbUser = getenv('DB_USER') ?: 'root';
-$dbPass = getenv('DB_PASS') ?: '';
+$localConfigPath = __DIR__ . '/database.local.php';
+$localConfig = [];
+
+if (is_file($localConfigPath)) {
+    $loadedConfig = require $localConfigPath;
+    if (!is_array($loadedConfig)) {
+        http_response_code(500);
+        die('Invalid local database configuration. Expected an array.');
+    }
+    $localConfig = $loadedConfig;
+}
+
+$dbName = getenv('DB_NAME') ?: ($localConfig['name'] ?? 'sentinel_academy');
+$dbUser = getenv('DB_USER') ?: ($localConfig['user'] ?? 'root');
+$dbPass = getenv('DB_PASS') ?: ($localConfig['password'] ?? '');
+$dbHost = getenv('DB_HOST') ?: ($localConfig['host'] ?? '127.0.0.1');
 $dbCharset = 'utf8mb4';
 
 $dsn = "mysql:host={$dbHost};dbname={$dbName};charset={$dbCharset}";

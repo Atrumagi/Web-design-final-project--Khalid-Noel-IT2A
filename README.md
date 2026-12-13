@@ -21,9 +21,30 @@ Sentinel Academy is a fictional cybersecurity training organization. This projec
 5. Import `sql/schema.sql`.
 6. Open `http://localhost/Web-design-final-project--Khalid-Noel-IT2A/`.
 
+## Public deployment (InfinityFree)
+
+This project requires a PHP/MySQL host; GitHub Pages does not execute PHP. InfinityFree currently advertises PHP and MySQL on its free hosting plan. Create your own account at [InfinityFree](https://www.infinityfree.com/) and keep its control-panel, FTP, and database credentials private.
+
+1. Create a free hosting account and choose a free subdomain. Enable its SSL/HTTPS option when available.
+2. Create a MySQL database in the hosting control panel. Note the database host, database name, username, and password.
+3. In the host's phpMyAdmin, select the newly created database and import `sql/schema-hosted.sql`.
+4. Copy `config/database.local.example.php` to `config/database.local.php` on the host. Enter the database values from the control panel. `database.local.php` is intentionally excluded from Git; never commit or share the populated file.
+5. Upload the project files and folders to the hosting account's web root. Do not upload `.git`, local database files, or development-only data. Keep the `.htaccess` protection files in place.
+6. Visit the site's HTTPS URL and verify the home page, navigation, contact form, account registration/login, Learning Lab interactions, and admin dashboard.
+7. Register a member account, then use the selected database's phpMyAdmin to promote that account to administrator:
+
+   ```sql
+   UPDATE users SET role = 'admin' WHERE email = 'your-account-email@example.com';
+   ```
+
+   Sign out and back in to test the admin dashboard. Use an account you control and remove test messages/users afterward.
+8. Add the final hosted URL and test results to `PROJECT_REPORT.md`.
+
+The readiness check is educational and should not be used as a formal security audit. For a public demo, use test data only. The PHP session cookie is marked `Secure` automatically when the request uses HTTPS.
+
 ## Database connection
 
-The default settings in `config/database.php` use MySQL host `127.0.0.1`, database `sentinel_academy`, user `root`, and an empty password. Environment variables `DB_HOST`, `DB_NAME`, `DB_USER`, and `DB_PASS` can override these values.
+The local defaults in `config/database.php` use MySQL host `127.0.0.1`, database `sentinel_academy`, user `root`, and an empty password. On the host, use the untracked `config/database.local.php` file or set `DB_HOST`, `DB_NAME`, `DB_USER`, and `DB_PASS` environment variables.
 
 ## Administrator account
 

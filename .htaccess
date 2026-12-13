@@ -1,0 +1,5 @@
+Options -Indexes
+
+<FilesMatch "^(README\.md|PROJECT_REPORT\.md|\.gitignore)$">
+    Require all denied
+</FilesMatch>
