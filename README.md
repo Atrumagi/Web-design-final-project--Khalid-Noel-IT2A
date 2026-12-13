@@ -4,7 +4,9 @@ A responsive cybersecurity training website built with HTML, CSS, JavaScript, PH
 
 **Live site:** [sentinelacademy.rf.gd](https://sentinelacademy.rf.gd)
 
-**Project report:** [PROJECT_REPORT.md](PROJECT_REPORT.md)
+**Project report (Word):** [PROJECT_REPORT.docx](PROJECT_REPORT.docx)
+
+**Editable source:** [PROJECT_REPORT.md](PROJECT_REPORT.md)
 
 ## Features
 
