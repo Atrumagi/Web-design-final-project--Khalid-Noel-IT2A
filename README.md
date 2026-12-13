@@ -2,6 +2,8 @@
 
 Sentinel Academy is a fictional cybersecurity training organization. This project uses HTML5, CSS3, JavaScript, PHP, and MySQL.
 
+Live site: [https://sentinelacademy.rf.gd](https://sentinelacademy.rf.gd)
+
 ## Pages
 
 - `index.php` - Home

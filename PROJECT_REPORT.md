@@ -56,7 +56,7 @@ Before deployment:
 8. Check browser console and server logs.
 9. Complete each Learning Lab activity, verify badges and progress persist after reload, and confirm the readiness check requires all answers.
 
-Deployment target: InfinityFree free PHP/MySQL hosting. The site has not yet been published because the hosting account and database must be created by the student. After account setup, upload the project to the host web root, import `sql/schema-hosted.sql`, configure the excluded `config/database.local.php` with the host's database values, enable HTTPS, and run the test checklist above. Add the actual hosted URL and final live test results here after deployment; do not claim a live URL before verifying it.
+The site is hosted on InfinityFree's free PHP/MySQL plan at [https://sentinelacademy.rf.gd](https://sentinelacademy.rf.gd). The home page loads, the hosted database schema was imported, and a live contact-form submission returned the success message, confirming PHP-to-MySQL connectivity. Complete the remaining live checks for registration/login, Learning Lab interactions, mobile layout, and admin access before final submission. The hosting configuration file containing database credentials is excluded from Git; HTTPS should remain enabled for live sessions.
 
 ## 8. Git history
 
