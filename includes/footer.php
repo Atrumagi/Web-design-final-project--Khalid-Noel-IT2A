@@ -29,6 +29,6 @@
     </div>
 </footer>
 <button class="back-to-top" type="button" aria-label="Back to top" title="Back to top">&uarr;</button>
-<script src="js/main.js"></script>
+<script src="js/main.js?v=<?= filemtime(__DIR__ . '/../js/main.js') ?>"></script>
 </body>
 </html>

@@ -1,71 +1,99 @@
-# Sentinel Academy - Project Report
+# Sentinel Academy - Web Design Final Project Report
 
 ## 1. Introduction and project objectives
 
-This project delivers a responsive cybersecurity training website for Sentinel Academy, a fictional organization. Objectives include presenting the organization and its programs, collecting training inquiries, providing secure account access, managing contact submissions, and demonstrating modern HTML, CSS, JavaScript, PHP, MySQL, and Git practices.
+Sentinel Academy is a responsive website for a fictional cybersecurity training organization. The project demonstrates how HTML, CSS, JavaScript, PHP, and MySQL can be combined to present an organization, describe its services, collect inquiries, authenticate users, and provide interactive learning activities.
+
+The objectives were to:
+
+- Build a consistent, accessible website that works on desktop and mobile screens.
+- Use PHP and MySQL for account management, contact messages, and administrator tools.
+- Add interactive JavaScript activities that support cybersecurity awareness.
+- Organize the source code clearly and track development with Git.
+- Deploy the website to a public PHP/MySQL host and test its key features.
 
 ## 2. Organization description
 
-Sentinel Academy provides practical cybersecurity education for employees, technical teams, and organizational leaders. The fictional brand communicates readiness through clear service categories, human-centered learning, and measurable outcomes.
+Sentinel Academy is a fictional cybersecurity education organization serving employees, technical teams, and organizational leaders. Its training programs introduce practical security skills and help people recognize common risks. The site's dark surfaces and neon-green accents support a technology-focused visual identity.
 
 ## 3. Technologies used
 
-- HTML5 for semantic and accessible page structure
-- CSS3 for responsive layouts using Grid, Flexbox, media queries, transitions, and visual effects
-- JavaScript for mobile navigation, reveal animations, form validation support, and back-to-top behavior
-- PHP for server-side rendering, authentication, sessions, validation, and CRUD operations
-- MySQL with PDO for persistent account and contact data
-- Git/GitHub for incremental version control
-- Google Fonts as an external typography resource
+- **HTML5** for semantic page structure and accessible form controls.
+- **CSS3** for responsive layouts, reusable styles, transitions, and visual effects.
+- **JavaScript** for navigation, animations, interactive quizzes, and browser-stored activity progress.
+- **PHP** for shared page templates, sessions, validation, authentication, and administrator functions.
+- **MySQL and PDO** for persistent accounts and contact submissions.
+- **Git and GitHub** for version control and incremental development.
+- **Google Fonts** for typography.
 
-No CMS or third-party framework was used; the project is a custom implementation.
+This is a custom PHP implementation; no CMS or third-party framework was used.
 
-## 4. Design and implementation process
+## 4. Design and implementation
 
-The visual direction uses black surfaces, neon green accents, and dark neutral panels. Shared PHP includes maintain consistent navigation and footer content. CSS variables create reusable colors and spacing, while breakpoints support desktop and mobile layouts. JavaScript enhances navigation and transitions and renders an animated `0` and `1` matrix wallpaper on the home hero.
-The home page includes a career-pathway showcase that automatically cycles through seven roles: Ethical Hacker, Digital Forensics Analyst, Chief Information Security Officer, Cybersecurity Architect, SOC Analyst, Security Engineer, and Cloud Security Specialist. Each role has a direct visual icon and users can also select each role manually.
+The visual theme uses black and dark-green surfaces with neon-green highlights. Shared PHP header and footer files keep navigation consistent. CSS variables, Grid, Flexbox, and media queries support reusable styling and responsive layouts. The home page includes a JavaScript animated binary background and an interactive showcase of seven cybersecurity career paths.
 
-The site contains Home, About, Programs, Learning Lab, Contact, and Login pages. Registration and an administrator dashboard provide additional server-side functionality.
+The site includes Home, About, Programs, Learning Lab, Contact, and Login pages, with registration and a protected administrator dashboard.
 
-The Learning Lab adds a career-matching quiz, a fictional phishing-awareness challenge, browser-stored achievement badges, and an educational security-readiness checklist. Client-side progress stays in `localStorage`; no activity answers are transmitted to the server.
+The Learning Lab contains a career matcher, an educational security-readiness checklist, browser-local achievement badges, and a phishing-awareness activity. The activity rotates through ten fictional messages: six suspicious and four legitimate. Each retry selects a different message, and feedback explains its warning signs or signs of legitimacy. Message links are illustrations only; the exercise uses reserved `.example` domains and does not send answers to the server.
 
-## 5. Database design
+## 5. File organization
 
-`sql/schema.sql` creates the `sentinel_academy` database and two tables:
+- Root-level PHP files provide the public pages, authentication, and administrator dashboard.
+- `css/` contains the site's stylesheet.
+- `js/` contains the interactive behavior.
+- `includes/` contains shared page templates and application setup.
+- `config/` contains database configuration examples and access protections.
+- `sql/` contains local and hosted database schemas.
 
-- `users`: stores ID, name, email, password hash, role, and creation timestamp
-- `contact_messages`: stores sender details, selected program, message, status, and creation timestamp
+The private hosting database configuration is not included in the repository or deployment ZIP.
 
-The `email` fields are unique where appropriate. Contact status supports `new`, `read`, and `closed`. PDO is configured to throw exceptions and disable emulated prepared statements.
+## 6. Database design
 
-## 6. Security and validation
+The local schema in `sql/schema.sql` creates the `sentinel_academy` database and two tables:
 
-Passwords are stored using `password_hash()` and verified with `password_verify()`. User and contact input is trimmed and validated, SQL statements use parameter binding, and rendered text uses `htmlspecialchars()`. Each form uses a CSRF session token. The dashboard requires both login and the `admin` role.
+- `users` stores a user's name, unique email, password hash, role, and creation timestamp.
+- `contact_messages` stores sender details, selected program, message, status, and creation timestamp.
 
-## 7. Testing and deployment
+Both tables use auto-incrementing IDs. Contact-message status is limited to `new`, `read`, or `closed`. The hosted schema creates the tables in the database selected in the hosting control panel.
 
-Before deployment:
+## 7. Security and validation
 
-1. Import `sql/schema.sql`.
-2. Configure Apache and MySQL in XAMPP.
-3. Verify all internal navigation links.
-4. Submit a valid and invalid contact form.
-5. Create an account, log in, and confirm password hashing.
-6. Promote one account to admin and verify dashboard CRUD actions.
-7. Test 320 px, tablet, and desktop widths.
-8. Check browser console and server logs.
-9. Complete each Learning Lab activity, verify badges and progress persist after reload, and confirm the readiness check requires all answers.
+Passwords are stored using PHP's `password_hash()` and checked with `password_verify()`. Database operations use PDO prepared statements. Forms validate input and use session-based CSRF tokens, and rendered user content is escaped with `htmlspecialchars()`. Administrator pages require an authenticated account with the `admin` role. Private database credentials are kept outside tracked source files.
 
-The site is hosted on InfinityFree's free PHP/MySQL plan at [https://sentinelacademy.rf.gd](https://sentinelacademy.rf.gd). The home page loads, the hosted database schema was imported, a live contact-form submission returned the success message, and account registration/login were confirmed. These tests confirm PHP-to-MySQL connectivity and authentication. Complete the remaining live checks for Learning Lab interactions, mobile layout, and admin access before final submission. The hosting configuration file containing database credentials is excluded from Git; HTTPS should remain enabled for live sessions.
+## 8. Testing and deployment
 
-## 8. Git history
+The website is hosted on InfinityFree at [https://sentinelacademy.rf.gd](https://sentinelacademy.rf.gd).
 
-The repository should show incremental commits for structure, shared components, public pages, database/authentication, administration, styling, and documentation. Major features should be developed and merged through separate branches.
+| Test | Result |
+|---|---|
+| Hosted home page and navigation | Verified |
+| Hosted database schema import and database connection | Verified through successful form and account operations |
+| Hosted contact form submission | Verified; success message displayed |
+| Hosted account registration and login | Verified |
+| Learning Lab phishing challenge | Verified after deployment; retry displays a different fictional message and gives scenario-specific feedback |
+| Local Learning Lab answer and badge behavior | Verified; correct answers award progress, and incorrect answers do not |
+| Local Learning Lab at 375 px viewport | Verified; no horizontal page overflow |
+| PHP syntax for the changed Learning Lab and shared footer | Verified with PHP lint |
+| Hosted administrator dashboard access and contact-message viewing | Verified by the project owner |
 
-## 9. AI use disclosure
+For a local setup, start Apache and MySQL in XAMPP, import `sql/schema.sql` through phpMyAdmin, and open the project from `http://localhost/`. For hosting, import `sql/schema-hosted.sql` into the selected database, configure the private `config/database.local.php` file on the server, and upload the project files to the web root. HTTPS should remain enabled for live sessions.
 
-Copilot AI assistance was used to generate and refine project structure, PHP/PDO patterns, responsive CSS, JavaScript enhancements, database setup, and report language. The author reviewed, configured, tested, and accepted the final implementation.
+## 9. Version control
 
-## 10. Reflection and conclusion
+Git was used to track incremental changes to the site, including page structure, shared components, authentication and database features, design improvements, deployment documentation, and Learning Lab activities. The repository history records these changes in separate commits and feature merges.
 
-The project demonstrates that a complete PHP/MySQL website can combine a polished interface with practical server-side functionality and interactive browser-only learning. Future improvements could include email delivery, password reset, rate limiting, server-side image uploads, analytics, and automated tests.
+## 10. AI use disclosure
+
+AI assistance was used during development for implementation suggestions, code changes, debugging, and documentation. The project author reviewed and tested the resulting code and configured the deployment. Representative prompts used during the work included:
+
+- “i wanna add cybersecurity career options and make the section more visual and interactive how can i go about doing this.”
+- “i want to bascially add interactive activities to the Learning Lab, including a career quiz and phishing awareness exercise.”
+- “i wanna make the the challenge in the learning part of the website show a different fictional message when the user tries again, using about ten possible messages, how can i go about doing this.”
+- “how can i deploy the PHP/MySQL website on InfinityFree.”
+-"i wanna add admin dashboard’s CRUD features what reccomendations do u hv for me"
+
+These are representative prompt excerpts, not a complete transcript.
+
+## 11. Reflection and conclusion
+
+The project brought together front-end design, server-side PHP, database-backed forms and accounts, and browser-based interactive learning. Testing the public deployment also demonstrated that uploaded files and browser caching can affect whether visitors see the latest code. Future improvements could include automated tests and password recovery.

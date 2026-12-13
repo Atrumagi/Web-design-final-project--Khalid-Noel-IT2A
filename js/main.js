@@ -312,17 +312,151 @@
             showQuestion(questionIndex);
         }
 
+        const phishingScenarios = [
+            {
+                sender: 'Payroll Team',
+                address: 'payroll@acme-benefits.example',
+                subject: 'Action required: confirm your pay details today',
+                greeting: 'Hello employee,',
+                body: 'We noticed a problem with your next payment. Confirm your account details before 5 PM today to prevent a delay.',
+                cta: 'Review payment details',
+                answer: 'phishing',
+                explanation: 'It pressures you to act quickly and asks you to confirm sensitive account details through an unfamiliar sender.'
+            },
+            {
+                sender: 'IT Helpdesk',
+                address: 'it-support@sentinel-help.example',
+                subject: 'Your mailbox access expires tonight',
+                greeting: 'Hello,',
+                body: 'Reply with your password and verification code so we can keep your mailbox active.',
+                cta: 'Review mailbox status',
+                answer: 'phishing',
+                explanation: 'A legitimate support team should never ask you to send a password or one-time verification code by email.'
+            },
+            {
+                sender: 'Benefits Desk',
+                address: 'enrollments@employee-benefits.example',
+                subject: 'Benefits profile needs immediate attention',
+                greeting: 'Dear team member,',
+                body: 'Your benefits may be cancelled today. Submit your personal and banking details to keep your coverage.',
+                cta: 'Review benefits',
+                answer: 'phishing',
+                explanation: 'The unfamiliar sender, urgent threat, and request for highly sensitive information are strong warning signs.'
+            },
+            {
+                sender: 'Document Sharing',
+                address: 'notifications@share-center.example',
+                subject: 'A payroll document was shared with you',
+                greeting: 'Hello,',
+                body: 'You were not expecting a payroll document. Sign in here with your work password to view it.',
+                cta: 'Open shared document',
+                answer: 'phishing',
+                explanation: 'Unexpected documents and sign-in prompts from an unfamiliar domain should be verified through a known channel.'
+            },
+            {
+                sender: 'Delivery Service',
+                address: 'dispatch@parcel-update.example',
+                subject: 'Delivery paused: small fee required',
+                greeting: 'Hello customer,',
+                body: 'A parcel is waiting. Pay a fee within one hour or it will be returned to the sender.',
+                cta: 'Review delivery notice',
+                answer: 'phishing',
+                explanation: 'Unexpected payment requests paired with a short deadline are suspicious. Check delivery status using the service’s official app or site.'
+            },
+            {
+                sender: 'Security Team',
+                address: 'security@sentinel-academy.example',
+                subject: 'Please send us the sign-in code you just received',
+                greeting: 'Hi,',
+                body: 'We are investigating an account issue. Reply with your latest multi-factor code so we can secure your profile.',
+                cta: 'Respond to request',
+                answer: 'phishing',
+                explanation: 'Even if a sender name looks familiar, never share a multi-factor code. Contact the team through its established support channel.'
+            },
+            {
+                sender: 'IT Services',
+                address: 'it@sentinel-academy.example',
+                subject: 'Scheduled maintenance: Friday at 8 PM',
+                greeting: 'Hello team,',
+                body: 'The staff portal will be unavailable for about 30 minutes during scheduled maintenance. No action is needed.',
+                cta: 'View maintenance notice',
+                answer: 'legitimate',
+                explanation: 'This message gives a clear notice, requests no sensitive information, and does not pressure you to sign in or pay.'
+            },
+            {
+                sender: 'Learning Team',
+                address: 'learning@sentinel-academy.example',
+                subject: 'Your monthly security lesson is ready',
+                greeting: 'Hi team,',
+                body: 'This month’s short lesson covers safer account habits. Open the learning portal using your usual bookmark when convenient.',
+                cta: 'Open learning portal',
+                answer: 'legitimate',
+                explanation: 'It is a routine reminder, has no urgency, and directs you to use a bookmark you already trust.'
+            },
+            {
+                sender: 'Payroll Team',
+                address: 'payroll@sentinel-academy.example',
+                subject: 'Your pay statement is available',
+                greeting: 'Hello,',
+                body: 'The latest statement is ready in the usual employee portal. Sign in using your normal bookmark whenever you are ready.',
+                cta: 'Open employee portal',
+                answer: 'legitimate',
+                explanation: 'The note uses a familiar internal sender, asks for no details by email, and points you to your normal portal.'
+            },
+            {
+                sender: 'Security Awareness',
+                address: 'security@sentinel-academy.example',
+                subject: 'Reminder: report suspicious messages',
+                greeting: 'Hello team,',
+                body: 'If a message seems unusual, use your mail app’s established reporting tool or contact the helpdesk through the staff directory.',
+                cta: 'Review reporting steps',
+                answer: 'legitimate',
+                explanation: 'It gives general safety guidance and points to established reporting channels without asking you to reveal information.'
+            }
+        ];
+
         const phishingActions = document.querySelector('[data-phishing-actions]');
         const phishingFeedback = document.querySelector('[data-phishing-feedback]');
         const phishingRetry = document.querySelector('[data-phishing-retry]');
-        if (phishingActions && phishingFeedback && phishingRetry) {
+        const emailAvatar = document.querySelector('[data-email-avatar]');
+        const emailSender = document.querySelector('[data-email-sender]');
+        const emailAddress = document.querySelector('[data-email-address]');
+        const emailSubject = document.querySelector('[data-email-subject]');
+        const emailGreeting = document.querySelector('[data-email-greeting]');
+        const emailBody = document.querySelector('[data-email-body]');
+        const emailCta = document.querySelector('[data-email-cta]');
+        const emailCounter = document.querySelector('[data-email-counter]');
+
+        if (phishingActions && phishingFeedback && phishingRetry && emailAvatar && emailSender && emailAddress && emailSubject && emailGreeting && emailBody && emailCta && emailCounter) {
+            let currentScenarioIndex = 0;
+
+            function renderScenario(index) {
+                const scenario = phishingScenarios[index];
+                currentScenarioIndex = index;
+                emailAvatar.textContent = scenario.sender.charAt(0);
+                emailSender.textContent = scenario.sender;
+                emailAddress.textContent = scenario.address;
+                emailSubject.textContent = scenario.subject;
+                emailGreeting.textContent = scenario.greeting;
+                emailBody.textContent = scenario.body;
+                emailCta.textContent = scenario.cta;
+                emailCounter.textContent = 'Scenario ' + (index + 1) + ' of ' + phishingScenarios.length;
+                phishingFeedback.hidden = true;
+                phishingFeedback.classList.remove('incorrect');
+                phishingRetry.hidden = true;
+                phishingActions.querySelectorAll('button').forEach((answerButton) => {
+                    answerButton.disabled = false;
+                });
+            }
+
             phishingActions.querySelectorAll('[data-phishing-answer]').forEach((button) => {
                 button.addEventListener('click', () => {
-                    const correct = button.dataset.phishingAnswer === 'phishing';
+                    const scenario = phishingScenarios[currentScenarioIndex];
+                    const correct = button.dataset.phishingAnswer === scenario.answer;
+                    const answerLabel = scenario.answer === 'phishing' ? 'suspicious' : 'legitimate';
                     phishingFeedback.classList.toggle('incorrect', !correct);
-                    phishingFeedback.textContent = correct
-                        ? 'Correct — this fictional message has warning signs: an unfamiliar sender domain, pressure to act quickly, and a request to confirm sensitive account details. Verify unexpected requests through a known, trusted channel.'
-                        : 'Not quite. Look for an unfamiliar sender domain, urgency, and a request to confirm sensitive details. These clues make it safer to verify the request through a known channel.';
+                    phishingFeedback.textContent = (correct ? 'Correct. ' : 'Not quite. ') +
+                        'This message is ' + answerLabel + '. ' + scenario.explanation;
                     phishingFeedback.hidden = false;
                     phishingRetry.hidden = false;
                     phishingActions.querySelectorAll('button').forEach((answerButton) => {
@@ -333,12 +467,9 @@
             });
 
             phishingRetry.addEventListener('click', () => {
-                phishingFeedback.hidden = true;
-                phishingFeedback.classList.remove('incorrect');
-                phishingRetry.hidden = true;
-                phishingActions.querySelectorAll('button').forEach((answerButton) => {
-                    answerButton.disabled = false;
-                });
+                const nextIndex = Math.floor(Math.random() * (phishingScenarios.length - 1));
+                renderScenario(nextIndex >= currentScenarioIndex ? nextIndex + 1 : nextIndex);
+                phishingActions.querySelector('button').focus();
             });
         }
 

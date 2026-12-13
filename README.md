@@ -4,6 +4,8 @@ Sentinel Academy is a fictional cybersecurity training organization. This projec
 
 Live site: [https://sentinelacademy.rf.gd](https://sentinelacademy.rf.gd)
 
+Project report: [PROJECT_REPORT.md](PROJECT_REPORT.md)
+
 ## Pages
 
 - `index.php` - Home
@@ -75,4 +77,4 @@ The home page also includes an animated career-pathway showcase with ethical hac
 
 ## Interactive Learning Lab
 
-The Learning Lab offers a three-question career matcher, a fictional phishing-awareness exercise, and a five-practice security readiness snapshot. Activity completion badges and progress are stored in the visitor's browser with `localStorage`; no quiz responses or organization details are sent to the server. The readiness check is educational and is not a formal security audit.
+The Learning Lab offers a three-question career matcher, a phishing-awareness exercise with ten fictional suspicious and legitimate email scenarios, and a five-practice security readiness snapshot. Each retry selects a different message, and feedback explains the clues. Activity completion badges and progress are stored in the visitor's browser with `localStorage`; no quiz responses or organization details are sent to the server. The readiness check is educational and is not a formal security audit.

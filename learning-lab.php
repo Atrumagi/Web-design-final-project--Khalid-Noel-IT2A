@@ -80,16 +80,17 @@ require __DIR__ . '/includes/header.php';
         <article class="lab-card reveal" id="phishing-challenge">
             <div class="lab-card-top"><span class="lab-icon" aria-hidden="true">◈</span><span class="lab-kicker">02 / Spot the signal</span></div>
             <h3>Would you trust this?</h3>
-            <p>Review this fictional training example. Its call-to-action is just an illustration; no real organization is represented.</p>
+            <p>Review fictional training messages and decide whether each one is safe to trust. Examples use reserved placeholder domains and no real links.</p>
             <div class="sample-email" aria-label="Fictional training email">
                 <div class="sample-email-head">
-                    <span class="mail-avatar" aria-hidden="true">P</span>
-                    <span><strong>Payroll Team</strong><small>payroll@acme-benefits.example</small></span>
+                    <span class="mail-avatar" data-email-avatar aria-hidden="true">P</span>
+                    <span><strong data-email-sender>Payroll Team</strong><small data-email-address>payroll@acme-benefits.example</small></span>
                 </div>
-                <p class="sample-subject">Action required: confirm your pay details today</p>
-                <p>Hello employee,</p>
-                <p>We noticed a problem with your next payment. Confirm your account details before 5 PM today to prevent a delay.</p>
-                <span class="fake-link">Review payment details <span aria-hidden="true">↗</span></span>
+                <small class="fictional-note scenario-counter" data-email-counter aria-live="polite">Scenario 1 of 10</small>
+                <p class="sample-subject" data-email-subject>Action required: confirm your pay details today</p>
+                <p data-email-greeting>Hello employee,</p>
+                <p data-email-body>We noticed a problem with your next payment. Confirm your account details before 5 PM today to prevent a delay.</p>
+                <span class="fake-link"><span data-email-cta>Review payment details</span><span aria-hidden="true">↗</span></span>
                 <small class="fictional-note">FICTIONAL TRAINING MESSAGE</small>
             </div>
             <div class="phishing-actions" data-phishing-actions>
@@ -97,7 +98,7 @@ require __DIR__ . '/includes/header.php';
                 <button class="button button-primary" type="button" data-phishing-answer="phishing">Looks suspicious</button>
             </div>
             <div class="challenge-feedback" data-phishing-feedback role="status" hidden></div>
-            <button class="text-button challenge-retry" type="button" data-phishing-retry hidden>Try the challenge again</button>
+            <button class="text-button challenge-retry" type="button" data-phishing-retry hidden>Try another message</button>
         </article>
 
         <article class="lab-card reveal" id="readiness-check">
