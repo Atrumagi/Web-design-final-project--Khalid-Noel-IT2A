@@ -22,7 +22,7 @@ No CMS or third-party framework was used; the project is a custom implementation
 
 ## 4. Design and implementation process
 
-The visual direction uses a navy, blue, cyan, and warm neutral palette. Shared PHP includes maintain consistent navigation and footer content. CSS variables create reusable colors and spacing, while breakpoints support desktop and mobile layouts. JavaScript is unobtrusive and progressively enhances navigation and transitions.
+The visual direction uses black surfaces, neon green accents, and dark neutral panels. Shared PHP includes maintain consistent navigation and footer content. CSS variables create reusable colors and spacing, while breakpoints support desktop and mobile layouts. JavaScript enhances navigation and transitions and renders an animated `0` and `1` matrix wallpaper on the home hero.
 
 The site contains five main pages: Home, About, Programs, Contact, and Login. Registration and an administrator dashboard provide additional server-side functionality.
 
