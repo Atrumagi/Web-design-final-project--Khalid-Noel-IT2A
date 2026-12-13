@@ -103,10 +103,13 @@
     });
 
     const careers = [
-        { title: 'Ethical Hacker', status: 'High demand', description: 'Find vulnerabilities before attackers do by testing systems, networks, and applications legally and responsibly.', skills: ['Penetration testing', 'Network security', 'Web security'] },
-        { title: 'Digital Forensics Analyst', status: 'Investigative', description: 'Investigate incidents by preserving evidence, examining digital devices, and reconstructing how security events happened.', skills: ['Evidence handling', 'Malware analysis', 'Incident response'] },
-        { title: 'Chief Information Security Officer', status: 'Leadership', description: 'Lead an organization’s security strategy, risk decisions, compliance programs, and executive reporting.', skills: ['Risk strategy', 'Governance', 'Business leadership'] },
-        { title: 'Cybersecurity Architect', status: 'Strategic', description: 'Design secure systems and defensive architectures that protect applications, data, cloud platforms, and users.', skills: ['Security design', 'Cloud security', 'Zero trust'] }
+        { title: 'Ethical Hacker', status: 'High demand', description: 'Find vulnerabilities before attackers do by testing systems, networks, and applications legally and responsibly.', skills: ['Penetration testing', 'Network security', 'Web security'], icon: '<svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.6-2.9 8-7 9.8C7.9 19 5 15.6 5 11V6l7-3Z"/><path d="m9 12 2 2 4-5"/></svg>' },
+        { title: 'Digital Forensics Analyst', status: 'Investigative', description: 'Investigate incidents by preserving evidence, examining digital devices, and reconstructing how security events happened.', skills: ['Evidence handling', 'Malware analysis', 'Incident response'], icon: '<svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="5"/><path d="m14 14 5 5M8 10h4M10 8v4"/></svg>' },
+        { title: 'Chief Information Security Officer', status: 'Leadership', description: 'Lead an organization’s security strategy, risk decisions, compliance programs, and executive reporting.', skills: ['Risk strategy', 'Governance', 'Business leadership'], icon: '<svg viewBox="0 0 24 24"><path d="M4 20v-9h16v9M7 11V7l5-3 5 3v4M9 20v-5h6v5M2 20h20"/></svg>' },
+        { title: 'Cybersecurity Architect', status: 'Strategic', description: 'Design secure systems and defensive architectures that protect applications, data, cloud platforms, and users.', skills: ['Security design', 'Cloud security', 'Zero trust'], icon: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="8.5" y="14" width="7" height="7" rx="1"/><path d="M6.5 10v2h11v-2M12 12v2"/></svg>' },
+        { title: 'SOC Analyst', status: 'Fast response', description: 'Monitor alerts, investigate suspicious activity, and coordinate defensive action during security incidents.', skills: ['Threat monitoring', 'SIEM tools', 'Incident triage'], icon: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4M8 9l2 2-2 2M13 13h3"/></svg>' },
+        { title: 'Security Engineer', status: 'Technical', description: 'Build and maintain protective systems that secure software, networks, identity, and infrastructure.', skills: ['Security tooling', 'Automation', 'System hardening'], icon: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>' },
+        { title: 'Cloud Security Specialist', status: 'Cloud-first', description: 'Protect cloud workloads and identities through secure configuration, monitoring, and resilient architecture.', skills: ['Cloud IAM', 'Threat detection', 'Compliance'], icon: '<svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 1-7.87A6 6 0 0 0 6.4 8.2 5 5 0 0 0 7 18Z"/><path d="M12 12v7M9 14l3-3 3 3"/></svg>' }
     ];
 
     const careerTabs = document.querySelectorAll('.career-tab');
@@ -129,9 +132,10 @@
         void careerDetail.offsetWidth;
         careerDetail.innerHTML =
             '<div class="career-detail-head">' +
-                '<span class="career-index">0' + (index + 1) + ' / 04</span>' +
+                '<span class="career-index">0' + (index + 1) + ' / 07</span>' +
                 '<span class="career-status">' + career.status + '</span>' +
             '</div>' +
+            '<div class="career-detail-icon" aria-hidden="true">' + career.icon + '</div>' +
             '<h3>' + career.title + '</h3>' +
             '<p>' + career.description + '</p>' +
             '<div class="career-skills">' +

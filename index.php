@@ -41,16 +41,39 @@ require __DIR__ . '/includes/header.php';
             <p>Explore roles you could grow into through practical cybersecurity skills, continuous learning, and real-world experience.</p>
             <div class="career-tabs" role="tablist" aria-label="Cybersecurity careers">
                 <button class="career-tab active" type="button" role="tab" aria-selected="true" aria-controls="career-detail" data-career="0">
-                    <span>01</span> Ethical Hacker
+                    <span class="career-tab-index">01</span>
+                    <span class="career-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.6-2.9 8-7 9.8C7.9 19 5 15.6 5 11V6l7-3Z"/><path d="m9 12 2 2 4-5"/></svg></span>
+                    <span class="career-tab-name">Ethical Hacker</span>
                 </button>
                 <button class="career-tab" type="button" role="tab" aria-selected="false" aria-controls="career-detail" data-career="1">
-                    <span>02</span> Digital Forensics Analyst
+                    <span class="career-tab-index">02</span>
+                    <span class="career-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="5"/><path d="m14 14 5 5M8 10h4M10 8v4"/></svg></span>
+                    <span class="career-tab-name">Digital Forensics Analyst</span>
                 </button>
                 <button class="career-tab" type="button" role="tab" aria-selected="false" aria-controls="career-detail" data-career="2">
-                    <span>03</span> Chief Information Security Officer
+                    <span class="career-tab-index">03</span>
+                    <span class="career-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20v-9h16v9M7 11V7l5-3 5 3v4M9 20v-5h6v5M2 20h20"/></svg></span>
+                    <span class="career-tab-name">Chief Information Security Officer</span>
                 </button>
                 <button class="career-tab" type="button" role="tab" aria-selected="false" aria-controls="career-detail" data-career="3">
-                    <span>04</span> Cybersecurity Architect
+                    <span class="career-tab-index">04</span>
+                    <span class="career-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="8.5" y="14" width="7" height="7" rx="1"/><path d="M6.5 10v2h11v-2M12 12v2"/></svg></span>
+                    <span class="career-tab-name">Cybersecurity Architect</span>
+                </button>
+                <button class="career-tab" type="button" role="tab" aria-selected="false" aria-controls="career-detail" data-career="4">
+                    <span class="career-tab-index">05</span>
+                    <span class="career-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4M8 9l2 2-2 2M13 13h3"/></svg></span>
+                    <span class="career-tab-name">SOC Analyst</span>
+                </button>
+                <button class="career-tab" type="button" role="tab" aria-selected="false" aria-controls="career-detail" data-career="5">
+                    <span class="career-tab-index">06</span>
+                    <span class="career-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></span>
+                    <span class="career-tab-name">Security Engineer</span>
+                </button>
+                <button class="career-tab" type="button" role="tab" aria-selected="false" aria-controls="career-detail" data-career="6">
+                    <span class="career-tab-index">07</span>
+                    <span class="career-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 1-7.87A6 6 0 0 0 6.4 8.2 5 5 0 0 0 7 18Z"/><path d="M12 12v7M9 14l3-3 3 3"/></svg></span>
+                    <span class="career-tab-name">Cloud Security Specialist</span>
                 </button>
             </div>
         </div>
@@ -65,9 +88,10 @@ require __DIR__ . '/includes/header.php';
             </div>
             <article id="career-detail" class="career-detail" role="tabpanel" aria-live="polite">
                 <div class="career-detail-head">
-                    <span class="career-index">01 / 04</span>
+                    <span class="career-index">01 / 07</span>
                     <span class="career-status">High demand</span>
                 </div>
+                <div class="career-detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.6-2.9 8-7 9.8C7.9 19 5 15.6 5 11V6l7-3Z"/><path d="m9 12 2 2 4-5"/></svg></div>
                 <h3>Ethical Hacker</h3>
                 <p>Find vulnerabilities before attackers do by testing systems, networks, and applications legally and responsibly.</p>
                 <div class="career-skills">
