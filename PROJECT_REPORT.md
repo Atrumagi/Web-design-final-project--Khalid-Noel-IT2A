@@ -25,7 +25,9 @@ No CMS or third-party framework was used; the project is a custom implementation
 The visual direction uses black surfaces, neon green accents, and dark neutral panels. Shared PHP includes maintain consistent navigation and footer content. CSS variables create reusable colors and spacing, while breakpoints support desktop and mobile layouts. JavaScript enhances navigation and transitions and renders an animated `0` and `1` matrix wallpaper on the home hero.
 The home page includes a career-pathway showcase that automatically cycles through seven roles: Ethical Hacker, Digital Forensics Analyst, Chief Information Security Officer, Cybersecurity Architect, SOC Analyst, Security Engineer, and Cloud Security Specialist. Each role has a direct visual icon and users can also select each role manually.
 
-The site contains five main pages: Home, About, Programs, Contact, and Login. Registration and an administrator dashboard provide additional server-side functionality.
+The site contains Home, About, Programs, Learning Lab, Contact, and Login pages. Registration and an administrator dashboard provide additional server-side functionality.
+
+The Learning Lab adds a career-matching quiz, a fictional phishing-awareness challenge, browser-stored achievement badges, and an educational security-readiness checklist. Client-side progress stays in `localStorage`; no activity answers are transmitted to the server.
 
 ## 5. Database design
 
@@ -52,6 +54,7 @@ Before deployment:
 6. Promote one account to admin and verify dashboard CRUD actions.
 7. Test 320 px, tablet, and desktop widths.
 8. Check browser console and server logs.
+9. Complete each Learning Lab activity, verify badges and progress persist after reload, and confirm the readiness check requires all answers.
 
 Deployment can use XAMPP with public access through a local-tunnel service or a PHP/MySQL hosting provider. Update `config/database.php` or set the documented environment variables.
 
@@ -65,4 +68,4 @@ Copilot AI assistance was used to generate and refine project structure, PHP/PDO
 
 ## 10. Reflection and conclusion
 
-The project demonstrates that a complete PHP/MySQL website can combine a polished interface with practical server-side functionality. Future improvements could include email delivery, password reset, rate limiting, server-side image uploads, analytics, and automated tests.
+The project demonstrates that a complete PHP/MySQL website can combine a polished interface with practical server-side functionality and interactive browser-only learning. Future improvements could include email delivery, password reset, rate limiting, server-side image uploads, analytics, and automated tests.

@@ -7,6 +7,7 @@ Sentinel Academy is a fictional cybersecurity training organization. This projec
 - `index.php` - Home
 - `about.php` - Organization description
 - `services.php` - Training programs
+- `learning-lab.php` - Career quiz, phishing-awareness challenge, achievement badges, and security readiness check
 - `contact.php` - Database-backed contact form
 - `login.php` and `register.php` - Member authentication
 - `admin.php` - Protected administrator dashboard
@@ -48,3 +49,7 @@ Log out and log in again to access `admin.php`.
 The interface uses a black, neon-green, and dark-surface color scheme. The home hero includes a lightweight animated JavaScript canvas that renders falling `0` and `1` characters as a live matrix-style wallpaper.
 
 The home page also includes an animated career-pathway showcase with ethical hacking, digital forensics, cybersecurity leadership, cybersecurity architecture, SOC analysis, security engineering, and cloud security. Direct SVG role icons and tabs update the featured role and skills.
+
+## Interactive Learning Lab
+
+The Learning Lab offers a three-question career matcher, a fictional phishing-awareness exercise, and a five-practice security readiness snapshot. Activity completion badges and progress are stored in the visitor's browser with `localStorage`; no quiz responses or organization details are sent to the server. The readiness check is educational and is not a formal security audit.
