@@ -42,3 +42,7 @@ Log out and log in again to access `admin.php`.
 - Forms use CSRF session tokens.
 - Admin routes require an authenticated administrator role.
 - Output uses `htmlspecialchars()` to prevent XSS.
+
+## Visual theme
+
+The interface uses a black, neon-green, and dark-surface color scheme. The home hero includes a lightweight animated JavaScript canvas that renders falling `0` and `1` characters as a live matrix-style wallpaper.

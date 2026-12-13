@@ -1,4 +1,63 @@
 (function () {
+    const hero = document.querySelector('.hero');
+    if (hero) {
+        const canvas = document.createElement('canvas');
+        canvas.className = 'matrix-wallpaper';
+        canvas.setAttribute('aria-hidden', 'true');
+        hero.prepend(canvas);
+
+        const context = canvas.getContext('2d');
+        const fontSize = 18;
+        let columns = 0;
+        let drops = [];
+        let animationFrame = 0;
+
+        function resizeMatrix() {
+            const scale = window.devicePixelRatio || 1;
+            const rect = hero.getBoundingClientRect();
+            canvas.width = rect.width * scale;
+            canvas.height = rect.height * scale;
+            canvas.style.width = rect.width + 'px';
+            canvas.style.height = rect.height + 'px';
+            context.setTransform(scale, 0, 0, scale, 0, 0);
+            columns = Math.ceil(rect.width / fontSize);
+            drops = Array.from({ length: columns }, () => Math.random() * -40);
+        }
+
+        function drawMatrix() {
+            context.fillStyle = 'rgba(5, 8, 6, 0.09)';
+            context.fillRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+            context.fillStyle = '#39ff88';
+            context.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < drops.length; i += 1) {
+                const binary = Math.random() > 0.5 ? '1' : '0';
+                const x = i * fontSize;
+                const y = drops[i] * fontSize;
+                context.shadowBlur = 7;
+                context.shadowColor = 'rgba(57, 255, 136, 0.45)';
+                context.fillText(binary, x, y);
+                context.shadowBlur = 0;
+                if (y > canvas.clientHeight && Math.random() > 0.955) {
+                    drops[i] = 0;
+                }
+                drops[i] += 0.28;
+            }
+            animationFrame = window.requestAnimationFrame(drawMatrix);
+        }
+
+        resizeMatrix();
+        drawMatrix();
+        window.addEventListener('resize', resizeMatrix);
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                window.cancelAnimationFrame(animationFrame);
+            } else {
+                drawMatrix();
+            }
+        });
+    }
+
     const navToggle = document.querySelector('.nav-toggle');
     const nav = document.querySelector('.primary-nav');
 
