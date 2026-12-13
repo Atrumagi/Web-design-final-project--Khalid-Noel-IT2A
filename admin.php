@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && verifyCsrf()) {
     }
 }
 
-$messages = $pdo->query('SELECT id, name, email, organization, interest, message, status, created_at FROM contact_messages ORDER BY created_at DESC')->fetchAll();
+$messages = $pdo->query('SELECT id, name, email, interest, message, status, created_at FROM contact_messages ORDER BY created_at DESC')->fetchAll();
 ?>
 <section class="admin-section">
     <div class="container">

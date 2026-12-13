@@ -9,8 +9,7 @@ CREATE TABLE IF NOT EXISTS users (
     name VARCHAR(100) NOT NULL,
     email VARCHAR(190) NOT NULL UNIQUE,
     password_hash VARCHAR(255) NOT NULL,
-    role ENUM('member', 'admin') NOT NULL DEFAULT 'member',
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    role ENUM('member', 'admin') NOT NULL DEFAULT 'member'
 )
 ENGINE = InnoDB;
 
@@ -18,7 +17,7 @@ CREATE TABLE IF NOT EXISTS contact_messages (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
     email VARCHAR(190) NOT NULL,
-    organization VARCHAR(150) DEFAULT NULL,
+    organization VARCHAR(150),
     interest VARCHAR(100) NOT NULL,
     message TEXT NOT NULL,
     status ENUM('new', 'read', 'closed') NOT NULL DEFAULT 'new',

@@ -51,7 +51,7 @@ The private hosting database configuration is not included in the repository or 
 
 The local schema in `sql/schema.sql` creates the `sentinel_academy` database and two tables:
 
-- `users` stores a user's name, unique email, password hash, role, and creation timestamp.
+- `users` stores a user's name, unique email, password hash, and role.
 - `contact_messages` stores sender details, selected program, message, status, and creation timestamp.
 
 Both tables use auto-incrementing IDs. Contact-message status is limited to `new`, `read`, or `closed`. The hosted schema creates the tables in the database selected in the hosting control panel.
