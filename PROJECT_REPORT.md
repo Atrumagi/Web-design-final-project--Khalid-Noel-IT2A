@@ -56,7 +56,7 @@ Before deployment:
 8. Check browser console and server logs.
 9. Complete each Learning Lab activity, verify badges and progress persist after reload, and confirm the readiness check requires all answers.
 
-Deployment can use XAMPP with public access through a local-tunnel service or a PHP/MySQL hosting provider. Update `config/database.php` or set the documented environment variables.
+Deployment target: InfinityFree free PHP/MySQL hosting. The site has not yet been published because the hosting account and database must be created by the student. After account setup, upload the project to the host web root, import `sql/schema-hosted.sql`, configure the excluded `config/database.local.php` with the host's database values, enable HTTPS, and run the test checklist above. Add the actual hosted URL and final live test results here after deployment; do not claim a live URL before verifying it.
 
 ## 8. Git history
 
