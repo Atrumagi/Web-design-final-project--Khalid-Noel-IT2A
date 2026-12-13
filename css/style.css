@@ -77,8 +77,13 @@ img, svg { max-width: 100%; }
 .career-tabs { margin-top: 34px; border-top: 1px solid var(--line); }
 .career-tab { width: 100%; min-height: 58px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--muted); display: flex; align-items: center; gap: 16px; padding: 0 14px; text-align: left; cursor: pointer; font-weight: 700; transition: color .2s, background .2s, padding .2s; }
 .career-tab span { color: #718076; font-size: 11px; }
+.career-tab-index { min-width: 20px; }
+.career-tab-icon { width: 34px; height: 34px; flex: 0 0 34px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--cyan); transition: border-color .2s, background .2s, transform .2s; }
+.career-tab-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.career-tab-name { color: inherit !important; font-size: 13px; }
 .career-tab:hover, .career-tab.active { color: var(--ink); background: rgba(57,255,136,.055); padding-left: 20px; border-left: 2px solid var(--blue); }
-.career-tab.active span { color: var(--blue); }
+.career-tab.active .career-tab-index { color: var(--blue); }
+.career-tab.active .career-tab-icon, .career-tab:hover .career-tab-icon { background: rgba(57,255,136,.09); border-color: rgba(57,255,136,.42); transform: scale(1.05); }
 .career-display { min-height: 460px; position: relative; display: grid; place-items: center; }
 .career-radar { position: absolute; width: 390px; height: 390px; border: 1px solid rgba(57,255,136,.12); border-radius: 50%; overflow: hidden; }
 .radar-ring { position: absolute; border: 1px solid rgba(57,255,136,.12); border-radius: 50%; inset: 70px; }
@@ -94,12 +99,15 @@ img, svg { max-width: 100%; }
 .career-status { color: var(--cyan); border: 1px solid rgba(57,255,136,.2); border-radius: 999px; padding: 5px 8px; }
 .career-detail h3 { font-family: "Manrope", sans-serif; font-size: 28px; line-height: 1.1; margin: 24px 0 10px; }
 .career-detail p { color: var(--muted); font-size: 14px; min-height: 66px; }
+.career-detail-icon { width: 74px; height: 74px; display: grid; place-items: center; margin: 18px 0 8px; border: 1px solid rgba(57,255,136,.24); border-radius: 50%; background: radial-gradient(circle, rgba(57,255,136,.12), rgba(57,255,136,.02)); color: var(--blue); box-shadow: 0 0 28px rgba(57,255,136,.09); animation: iconFloat 3s ease-in-out infinite; }
+.career-detail-icon svg { width: 42px; height: 42px; fill: none; stroke: currentColor; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; }
 .career-skills { display: flex; flex-wrap: wrap; gap: 7px; margin: 18px 0 24px; }
 .career-skills span { background: #101913; border: 1px solid var(--line); border-radius: 999px; color: #b4c1b7; font-size: 10px; padding: 5px 8px; }
 .career-switch { animation: careerSwitch .42s ease both; }
 @keyframes radarSweep { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @keyframes radarPulse { 50% { opacity: .35; transform: scale(.65); } }
 @keyframes careerSwitch { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes iconFloat { 50% { transform: translateY(-5px); box-shadow: 0 8px 34px rgba(57,255,136,.13); } }
 .section { padding: 100px 0; }
 .section-tint { background: var(--cream); }
 .section-heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 48px; }

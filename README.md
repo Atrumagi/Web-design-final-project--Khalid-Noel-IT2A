@@ -47,4 +47,4 @@ Log out and log in again to access `admin.php`.
 
 The interface uses a black, neon-green, and dark-surface color scheme. The home hero includes a lightweight animated JavaScript canvas that renders falling `0` and `1` characters as a live matrix-style wallpaper.
 
-The home page also includes an animated career-pathway showcase for ethical hacking, digital forensics, cybersecurity leadership, and cybersecurity architecture. Tabs update the featured role and skills.
+The home page also includes an animated career-pathway showcase with ethical hacking, digital forensics, cybersecurity leadership, cybersecurity architecture, SOC analysis, security engineering, and cloud security. Direct SVG role icons and tabs update the featured role and skills.
