@@ -23,7 +23,7 @@ I built the site with PHP rather than using a CMS or framework.
 
 ## 4. Design and implementation
 
-I chose a black background with neon-green accents to give the site a cybersecurity look. The home page has an animated binary background and a section where visitors can explore seven cybersecurity career paths using either the keyboard or mouse. The animation respects reduced-motion settings, and the career rotation pauses while a visitor is using that section. The site also has Home, About, Programs, Learning Lab, Resources, Contact, Login, and Registration pages.
+I chose a black background with neon-green accents to give the site a cybersecurity look. The home page has an animated binary background, and I added a subtler version to the banners on the About, Programs, Learning Lab, Resources, and Contact pages. The animation respects reduced-motion settings. The home page also lets visitors explore seven cybersecurity career paths using either the keyboard or mouse; the career rotation pauses while a visitor is using that section. The site has Home, About, Programs, Learning Lab, Resources, Contact, Login, and Registration pages.
 
 The Learning Lab is where I added the interactive features: a career quiz, a security-readiness checklist, achievement badges, a three-question security knowledge check, and a phishing-awareness challenge. The challenge has ten fictional email examples—some suspicious and some legitimate. When a visitor retries, it shows a different example and explains the clues. The example links are not clickable, and the messages use reserved `.example` addresses. Activity progress and the dark/light theme preference are saved in the visitor's browser.
 
@@ -62,6 +62,7 @@ I deployed the website to InfinityFree at [https://sentinelacademy.rf.gd](https:
 | Program comparison and FAQs | Confirmed the responsive table and expandable answers render |
 | Dark/light theme | Confirmed the choice toggles and remains saved after reload |
 | Theme styles on public pages | Checked both palettes across home, About, Programs, Learning Lab, Resources, Contact, Login, and Registration |
+| Animated page banners | Confirmed the animation appears on the five inner-page banners and is disabled when reduced motion is requested |
 | Security knowledge check | Confirmed missing answers are requested, answer explanations display, and completion updates local progress |
 | PHP syntax for the changed pages and shared header/footer | Passed PHP lint |
 
@@ -81,6 +82,7 @@ I used AI as a coding helper during the project for ideas, implementation, troub
 - “Can we add activities to the Learning Lab, including a career quiz and phishing challenge?”
 - “Can the phishing challenge show a different message when someone tries again?”
 - “Can we add a cybersecurity resource library, program comparison and FAQ, a dark/light theme, and another learning quiz?”
+- “Can we add the animated background to the other pages too and make sure it works?”
 - “How do I deploy a PHP and MySQL website on InfinityFree?”
 
 I reviewed the changes and tested the site's forms, login, Learning Lab, and hosted admin message viewing.

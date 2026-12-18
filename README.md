@@ -14,7 +14,7 @@ A responsive cybersecurity training website built with HTML, CSS, JavaScript, PH
 - MySQL-backed contact form and user accounts, plus a protected admin dashboard.
 - Interactive career quiz, security-readiness check, knowledge quiz, and phishing-awareness challenge with ten fictional messages.
 - Searchable resources, program comparison and FAQs, and a saved dark/light theme preference.
-- Responsive black-and-neon-green design with an animated binary background.
+- Responsive black-and-neon-green design with animated binary backgrounds in the home hero and inner-page banners.
 
 ## Run locally
 
