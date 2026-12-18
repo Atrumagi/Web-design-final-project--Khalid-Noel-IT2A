@@ -11,6 +11,7 @@ require __DIR__ . '/includes/header.php';
             <div class="hero-actions">
                 <a class="button button-primary" href="services.php">Explore programs <span aria-hidden="true">&rarr;</span></a>
                 <a class="text-link" href="contact.php">Plan a training <span aria-hidden="true">&nearr;</span></a>
+                <a class="text-link" href="learning-lab.php">Try the Learning Lab <span aria-hidden="true">&nearr;</span></a>
             </div>
         </div>
         <div class="hero-visual reveal" aria-label="Cybersecurity readiness overview">
@@ -20,15 +21,15 @@ require __DIR__ . '/includes/header.php';
                 <svg viewBox="0 0 80 80" role="img" aria-label="Shield symbol"><path d="M40 5 68 16v20c0 18-11.5 31-28 38C23.5 67 12 54 12 36V16L40 5Z"/><path d="M40 20v40M27 34l13-8 13 8"/></svg>
                 <span>Ready</span>
             </div>
-            <div class="metric-card metric-top"><strong>98%</strong><span>completion rate</span></div>
-            <div class="metric-card metric-bottom"><strong>24/7</strong><span>learning access</span></div>
+            <div class="metric-card metric-top"><strong>07</strong><span>career pathways</span></div>
+            <div class="metric-card metric-bottom"><strong>10</strong><span>practice scenarios</span></div>
         </div>
     </div>
 </section>
 
 <section class="trust-strip" aria-label="Training areas">
     <div class="container trust-grid">
-        <span>Trusted learning in</span>
+        <span>Build practical skills in</span>
         <strong>Cyber awareness</strong><strong>Threat defense</strong><strong>Incident response</strong><strong>Cloud security</strong>
     </div>
 </section>
@@ -112,7 +113,7 @@ require __DIR__ . '/includes/header.php';
                 <p class="eyebrow"><span></span> The learning difference</p>
                 <h2>Training that changes behavior</h2>
             </div>
-            <p>Move beyond policy documents with practical scenarios, measurable progress, and expert guidance.</p>
+            <p>Explore practical lessons and activities designed to make cybersecurity easier to understand and apply.</p>
         </div>
         <div class="feature-grid">
             <article class="feature-card reveal">
@@ -124,14 +125,14 @@ require __DIR__ . '/includes/header.php';
             <article class="feature-card reveal">
                 <span class="feature-number">02</span>
                 <div class="feature-icon" aria-hidden="true">&#9638;</div>
-                <h3>Learn with experts</h3>
-                <p>Train with practitioners who turn complex security concepts into clear, actionable knowledge.</p>
+                <h3>Learn with clarity</h3>
+                <p>Connect security concepts to clear, practical steps people can use in everyday situations.</p>
             </article>
             <article class="feature-card reveal">
                 <span class="feature-number">03</span>
                 <div class="feature-icon" aria-hidden="true">&#9889;</div>
                 <h3>Measure progress</h3>
-                <p>Track completion and comprehension so leaders know exactly where readiness needs work.</p>
+                <p>Use short activities to check your understanding and find a useful next step.</p>
             </article>
         </div>
     </div>

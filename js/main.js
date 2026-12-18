@@ -1,6 +1,7 @@
 (function () {
     const hero = document.querySelector('.hero');
-    if (hero) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (hero && !reducedMotion) {
         const canvas = document.createElement('canvas');
         canvas.className = 'matrix-wallpaper';
         canvas.setAttribute('aria-hidden', 'true');
@@ -11,6 +12,8 @@
         let columns = 0;
         let drops = [];
         let animationFrame = 0;
+        let lastDraw = 0;
+        const frameInterval = 1000 / 30;
 
         function resizeMatrix() {
             const scale = window.devicePixelRatio || 1;
@@ -25,6 +28,10 @@
         }
 
         function drawMatrix() {
+            animationFrame = window.requestAnimationFrame(drawMatrix);
+            const now = window.performance.now();
+            if (now - lastDraw < frameInterval) return;
+            lastDraw = now;
             context.fillStyle = 'rgba(5, 8, 6, 0.09)';
             context.fillRect(0, 0, canvas.clientWidth, canvas.clientHeight);
             context.fillStyle = '#39ff88';
@@ -43,30 +50,48 @@
                 }
                 drops[i] += 0.28;
             }
-            animationFrame = window.requestAnimationFrame(drawMatrix);
         }
 
-        resizeMatrix();
-        drawMatrix();
-        window.addEventListener('resize', resizeMatrix);
-        document.addEventListener('visibilitychange', () => {
-            if (document.hidden) {
-                window.cancelAnimationFrame(animationFrame);
-            } else {
-                drawMatrix();
-            }
-        });
+        if (context) {
+            resizeMatrix();
+            drawMatrix();
+            window.addEventListener('resize', resizeMatrix);
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) {
+                    window.cancelAnimationFrame(animationFrame);
+                } else {
+                    drawMatrix();
+                }
+            });
+        } else {
+            canvas.remove();
+        }
     }
 
     const navToggle = document.querySelector('.nav-toggle');
     const nav = document.querySelector('.primary-nav');
 
     if (navToggle && nav) {
-        navToggle.addEventListener('click', () => {
-            const open = nav.classList.toggle('open');
+        function setNavigationOpen(open) {
+            nav.classList.toggle('open', open);
             navToggle.setAttribute('aria-expanded', String(open));
             navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
             document.body.classList.toggle('nav-open', open);
+        }
+
+        navToggle.addEventListener('click', () => {
+            setNavigationOpen(navToggle.getAttribute('aria-expanded') !== 'true');
+        });
+
+        nav.addEventListener('click', (event) => {
+            if (event.target.closest('a')) setNavigationOpen(false);
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
+                setNavigationOpen(false);
+                navToggle.focus();
+            }
         });
     }
 
@@ -114,7 +139,11 @@
 
     const careerTabs = document.querySelectorAll('.career-tab');
     const careerDetail = document.querySelector('.career-detail');
+    const careerTabList = document.querySelector('[role="tablist"]');
     let careerTimer = null;
+    let careerPaused = false;
+    let careerHovered = false;
+    let careerFocused = false;
     let activeCareer = 0;
 
     function showCareer(index, userInitiated = false) {
@@ -126,6 +155,7 @@
             const active = tabIndex === index;
             tab.classList.toggle('active', active);
             tab.setAttribute('aria-selected', String(active));
+            tab.tabIndex = active ? 0 : -1;
         });
 
         careerDetail.classList.remove('career-switch');
@@ -141,26 +171,65 @@
             '<div class="career-skills">' +
                 career.skills.map((skill) => '<span>' + skill + '</span>').join('') +
             '</div>' +
-            '<a class="text-link" href="contact.php?interest=defensive-operations">Explore the pathway &rarr;</a>';
+            '<a class="text-link" href="services.php">Explore training programs &rarr;</a>';
         careerDetail.classList.add('career-switch');
 
-        if (userInitiated && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) restartCareerTimer();
+        if (userInitiated && !reducedMotion) restartCareerTimer();
     }
 
     function restartCareerTimer() {
         if (careerTimer) window.clearInterval(careerTimer);
-        careerTimer = window.setInterval(() => {
-            showCareer((activeCareer + 1) % careers.length);
-        }, 4500);
+        careerTimer = null;
+        if (!reducedMotion && !careerPaused) {
+            careerTimer = window.setInterval(() => {
+                showCareer((activeCareer + 1) % careers.length);
+            }, 4500);
+        }
+    }
+
+    function updateCareerPause() {
+        careerPaused = careerHovered || careerFocused;
+        restartCareerTimer();
     }
 
     if (careerTabs.length && careerDetail) {
-        careerTabs.forEach((tab) => {
+        careerTabs.forEach((tab, index) => {
             tab.addEventListener('click', () => showCareer(Number(tab.dataset.career), true));
+            tab.addEventListener('keydown', (event) => {
+                let nextIndex = index;
+                if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextIndex = (index + 1) % careerTabs.length;
+                else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') nextIndex = (index - 1 + careerTabs.length) % careerTabs.length;
+                else if (event.key === 'Home') nextIndex = 0;
+                else if (event.key === 'End') nextIndex = careerTabs.length - 1;
+                else return;
+                event.preventDefault();
+                careerTabs[nextIndex].focus();
+                showCareer(nextIndex, true);
+            });
         });
-        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            restartCareerTimer();
+
+        showCareer(activeCareer);
+        if (careerTabList) {
+            careerTabList.addEventListener('pointerenter', () => {
+                careerHovered = true;
+                updateCareerPause();
+            });
+            careerTabList.addEventListener('pointerleave', () => {
+                careerHovered = false;
+                updateCareerPause();
+            });
+            careerTabList.addEventListener('focusin', () => {
+                careerFocused = true;
+                updateCareerPause();
+            });
+            careerTabList.addEventListener('focusout', (event) => {
+                if (!careerTabList.contains(event.relatedTarget)) {
+                    careerFocused = false;
+                    updateCareerPause();
+                }
+            });
         }
+        restartCareerTimer();
     }
 
     const lab = document.querySelector('.lab-progress');

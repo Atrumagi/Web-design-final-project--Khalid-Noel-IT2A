@@ -23,7 +23,7 @@ I built the site with PHP rather than using a CMS or framework.
 
 ## 4. Design and implementation
 
-I chose a black background with neon-green accents to give the site a cybersecurity look. The home page has an animated binary background and a section where visitors can explore seven cybersecurity career paths. The site also has Home, About, Programs, Learning Lab, Contact, Login, and Registration pages.
+I chose a black background with neon-green accents to give the site a cybersecurity look. The home page has an animated binary background and a section where visitors can explore seven cybersecurity career paths using either the keyboard or mouse. The animation respects reduced-motion settings, and the career rotation pauses while a visitor is using that section. The site also has Home, About, Programs, Learning Lab, Contact, Login, and Registration pages.
 
 The Learning Lab is where I added the interactive features: a career quiz, a security-readiness checklist, achievement badges, and a phishing-awareness challenge. The challenge has ten fictional email examples—some suspicious and some legitimate. When a visitor retries, it shows a different example and explains the clues. The example links are not clickable, and the messages use reserved `.example` addresses.
 
@@ -53,7 +53,9 @@ I deployed the website to InfinityFree at [https://sentinelacademy.rf.gd](https:
 | Account registration and login | Working on the hosted site |
 | Learning Lab phishing challenge | Confirmed that retry changes the message and shows feedback |
 | Admin dashboard | Signed in and confirmed that contact messages can be viewed |
-| Learning Lab at a 375 px viewport | No horizontal overflow in the local test |
+| Public pages at a 375 px viewport | No horizontal overflow on the home, about, programs, Learning Lab, contact, login, and registration pages |
+| Career section keyboard navigation | Arrow-key selection changes the active career |
+| Reduced-motion preference | Animated matrix background is disabled |
 | PHP syntax for the changed admin page | Passed PHP lint |
 
 For local development, I used XAMPP, started Apache and MySQL, imported `sql/schema.sql` through phpMyAdmin, and opened the project through `localhost`. For hosting, I imported `sql/schema-hosted.sql` and configured the database connection on the server. I used HTTPS for the live site.
