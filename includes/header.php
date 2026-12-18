@@ -32,7 +32,11 @@ $currentPage = basename($_SERVER['PHP_SELF']);
             <a class="<?= $currentPage === 'about.php' ? 'active' : '' ?>" href="about.php">About</a>
             <a class="<?= $currentPage === 'services.php' ? 'active' : '' ?>" href="services.php">Programs</a>
             <a class="<?= $currentPage === 'learning-lab.php' ? 'active' : '' ?>" href="learning-lab.php">Learning Lab</a>
+            <a class="<?= $currentPage === 'resources.php' ? 'active' : '' ?>" href="resources.php">Resources</a>
             <a class="<?= $currentPage === 'contact.php' ? 'active' : '' ?>" href="contact.php">Contact</a>
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" aria-pressed="false">
+                <span aria-hidden="true" data-theme-icon>☼</span><span data-theme-label>Light mode</span>
+            </button>
             <?php if (isLoggedIn()) : ?>
                 <?php if (isAdmin()) : ?>
                     <a class="<?= $currentPage === 'admin.php' ? 'active' : '' ?>" href="admin.php">Admin</a>

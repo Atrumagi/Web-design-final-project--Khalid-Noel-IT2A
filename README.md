@@ -10,9 +10,10 @@ A responsive cybersecurity training website built with HTML, CSS, JavaScript, PH
 
 ## Features
 
-- Home, About, Programs, Learning Lab, Contact, Login, and Registration pages.
+- Home, About, Programs, Learning Lab, Resources, Contact, Login, and Registration pages.
 - MySQL-backed contact form and user accounts, plus a protected admin dashboard.
-- Interactive career quiz, security-readiness check, and phishing-awareness challenge with ten fictional messages.
+- Interactive career quiz, security-readiness check, knowledge quiz, and phishing-awareness challenge with ten fictional messages.
+- Searchable resources, program comparison and FAQs, and a saved dark/light theme preference.
 - Responsive black-and-neon-green design with an animated binary background.
 
 ## Run locally

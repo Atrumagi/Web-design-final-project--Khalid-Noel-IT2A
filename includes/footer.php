@@ -15,12 +15,13 @@
             <a href="about.php">About us</a>
             <a href="services.php">Training programs</a>
             <a href="learning-lab.php">Interactive Learning Lab</a>
+            <a href="resources.php">Cybersecurity resources</a>
             <a href="contact.php">Contact</a>
         </div>
         <div>
             <h2>Connect</h2>
             <a href="mailto:hello@sentinelacademy.test">hello@sentinelacademy.test</a>
-            <a href="https://www.cisa.gov/cybersecurity-awareness" target="_blank" rel="noopener noreferrer">CISA resources</a>
+            <a href="https://www.cisa.gov/cybersecurity-awareness-month" target="_blank" rel="noopener noreferrer">CISA resources</a>
         </div>
     </div>
     <div class="container footer-bottom">

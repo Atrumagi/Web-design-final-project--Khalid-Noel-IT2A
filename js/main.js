@@ -95,6 +95,82 @@
         });
     }
 
+    const themeToggle = document.querySelector('[data-theme-toggle]');
+    const themeLabel = document.querySelector('[data-theme-label]');
+    const themeIcon = document.querySelector('[data-theme-icon]');
+    let savedTheme = null;
+    try {
+        savedTheme = window.localStorage.getItem('sentinelAcademyTheme');
+    } catch (error) {
+        console.warn('Theme preference could not be loaded from browser storage.', error);
+    }
+
+    function applyTheme(theme, savePreference) {
+        const isLight = theme === 'light';
+        document.documentElement.dataset.theme = isLight ? 'light' : 'dark';
+        if (themeToggle) {
+            themeToggle.setAttribute('aria-pressed', String(isLight));
+            themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
+        }
+        if (themeLabel) themeLabel.textContent = isLight ? 'Dark mode' : 'Light mode';
+        if (themeIcon) themeIcon.textContent = isLight ? '☾' : '☼';
+        if (savePreference) {
+            try {
+                window.localStorage.setItem('sentinelAcademyTheme', isLight ? 'light' : 'dark');
+            } catch (error) {
+                console.warn('Theme preference could not be saved to browser storage.', error);
+            }
+        }
+    }
+
+    const initialTheme = savedTheme === 'light' || savedTheme === 'dark'
+        ? savedTheme
+        : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    applyTheme(initialTheme, false);
+    if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+            const nextTheme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            applyTheme(nextTheme, true);
+        });
+    }
+
+    const resourceGrid = document.querySelector('[data-resource-grid]');
+    if (resourceGrid) {
+        const resourceCards = Array.from(resourceGrid.querySelectorAll('[data-resource-category]'));
+        const resourceFilters = Array.from(document.querySelectorAll('[data-resource-filter]'));
+        const resourceSearch = document.querySelector('[data-resource-search]');
+        const resourceCount = document.querySelector('[data-resource-count]');
+        const resourceEmpty = document.querySelector('[data-resource-empty]');
+        let activeResourceFilter = 'all';
+
+        function filterResources() {
+            const query = resourceSearch ? resourceSearch.value.trim().toLowerCase() : '';
+            let visibleCount = 0;
+            resourceCards.forEach((card) => {
+                const matchesCategory = activeResourceFilter === 'all' || card.dataset.resourceCategory === activeResourceFilter;
+                const matchesSearch = !query || card.textContent.toLowerCase().includes(query);
+                card.hidden = !(matchesCategory && matchesSearch);
+                if (!card.hidden) visibleCount += 1;
+            });
+            if (resourceCount) resourceCount.textContent = visibleCount + (visibleCount === 1 ? ' resource shown' : ' resources shown');
+            if (resourceEmpty) resourceEmpty.hidden = visibleCount !== 0;
+        }
+
+        resourceFilters.forEach((button) => {
+            button.addEventListener('click', () => {
+                activeResourceFilter = button.dataset.resourceFilter;
+                resourceFilters.forEach((filter) => {
+                    const active = filter === button;
+                    filter.classList.toggle('active', active);
+                    filter.setAttribute('aria-pressed', String(active));
+                });
+                filterResources();
+            });
+        });
+        if (resourceSearch) resourceSearch.addEventListener('input', filterResources);
+        filterResources();
+    }
+
     const reveals = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver((entries) => {
@@ -235,8 +311,8 @@
     const lab = document.querySelector('.lab-progress');
     if (lab) {
         const storageKey = 'sentinelAcademyLabProgress';
-        const activities = ['career', 'phishing', 'readiness'];
-        const progress = { career: false, phishing: false, readiness: false };
+        const activities = ['career', 'phishing', 'readiness', 'knowledge'];
+        const progress = { career: false, phishing: false, readiness: false, knowledge: false };
         const storageStatus = document.querySelector('[data-storage-status]');
         let storageAvailable = true;
 
@@ -597,6 +673,66 @@
                 readinessSubmit.hidden = true;
                 completeActivity('readiness');
             });
+        }
+
+        const knowledgeQuiz = document.querySelector('[data-knowledge-quiz]');
+        if (knowledgeQuiz) {
+            const questions = Array.from(knowledgeQuiz.querySelectorAll('[data-knowledge-question]'));
+            const submit = knowledgeQuiz.querySelector('[data-knowledge-submit]');
+            const retry = knowledgeQuiz.querySelector('[data-knowledge-retry]');
+            const result = knowledgeQuiz.querySelector('[data-knowledge-result]');
+
+            if (submit && retry && result) {
+                submit.addEventListener('click', () => {
+                    const unanswered = questions.filter((question) => !question.querySelector('input:checked'));
+                    if (unanswered.length) {
+                        unanswered[0].querySelector('input').focus();
+                        result.textContent = 'Please answer all three questions to see your explanations.';
+                        result.hidden = false;
+                        return;
+                    }
+
+                    let score = 0;
+                    const review = document.createElement('ul');
+                    questions.forEach((question) => {
+                        const selected = question.querySelector('input:checked');
+                        const correctValue = question.dataset.correct;
+                        const correctInput = Array.from(question.querySelectorAll('input'))
+                            .find((input) => input.value === correctValue);
+                        const isCorrect = selected.value === correctValue;
+                        if (isCorrect) score += 1;
+
+                        const item = document.createElement('li');
+                        item.textContent = (isCorrect ? 'Correct: ' : 'Review: ') +
+                            correctInput.parentElement.textContent.trim() + ' ' + question.dataset.explanation;
+                        review.appendChild(item);
+                    });
+
+                    result.replaceChildren();
+                    const heading = document.createElement('h3');
+                    heading.textContent = 'You got ' + score + ' of ' + questions.length + ' correct.';
+                    const summary = document.createElement('p');
+                    summary.textContent = score === questions.length
+                        ? 'Excellent instincts. Keep using trusted channels and official update sources.'
+                        : 'Every question is a chance to practice. Review the safe responses below.';
+                    result.append(heading, summary, review);
+                    result.hidden = false;
+                    submit.hidden = true;
+                    retry.hidden = false;
+                    completeActivity('knowledge');
+                });
+
+                retry.addEventListener('click', () => {
+                    questions.forEach((question) => {
+                        question.querySelectorAll('input').forEach((input) => { input.checked = false; });
+                    });
+                    result.replaceChildren();
+                    result.hidden = true;
+                    retry.hidden = true;
+                    submit.hidden = false;
+                    questions[0].querySelector('input').focus();
+                });
+            }
         }
     }
 })();

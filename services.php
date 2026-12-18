@@ -34,4 +34,55 @@ require __DIR__ . '/includes/header.php';
         </article>
     </div>
 </section>
+<section class="section comparison-section" aria-labelledby="comparison-heading">
+    <div class="container">
+        <div class="section-heading reveal">
+            <div>
+                <p class="eyebrow"><span></span> Compare the programs</p>
+                <h2 id="comparison-heading">Find the right starting point.</h2>
+            </div>
+            <p>Compare who each program is designed for and the main skills it covers.</p>
+        </div>
+        <div class="comparison-table-wrap reveal" role="region" aria-label="Training program comparison" tabindex="0">
+            <table class="program-comparison">
+                <thead>
+                    <tr><th scope="col">Program</th><th scope="col">Designed for</th><th scope="col">Main focus</th><th scope="col">Topics</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">Security Essentials</th><td>Employees and general learners</td><td>Building everyday security habits</td><td>Phishing, passwords, MFA, remote work</td></tr>
+                    <tr><th scope="row">Defensive Operations</th><td>Analysts and technical teams</td><td>Detecting and investigating activity</td><td>Logs, threat detection, incident workflows</td></tr>
+                    <tr><th scope="row">Incident Readiness</th><td>Leaders and response teams</td><td>Preparing to coordinate a response</td><td>Response plans, tabletop exercises, recovery</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+<section class="section section-tint faq-section" aria-labelledby="faq-heading">
+    <div class="container faq-layout">
+        <div class="faq-intro reveal">
+            <p class="eyebrow"><span></span> Frequently asked questions</p>
+            <h2 id="faq-heading">Good questions. Clear answers.</h2>
+            <p>Need help choosing a program or asking about delivery options? Send a note and we can discuss what fits.</p>
+            <a class="text-link" href="contact.php">Ask us a question &rarr;</a>
+        </div>
+        <div class="faq-list reveal">
+            <details>
+                <summary>Which program should I start with?</summary>
+                <p>Security Essentials is designed for everyday learners. Defensive Operations focuses on technical investigation, while Incident Readiness is about response planning and coordination.</p>
+            </details>
+            <details>
+                <summary>Do I need technical experience?</summary>
+                <p>Security Essentials covers core habits for a general audience. Defensive Operations is aimed at analysts and technical teams. Contact us if you are unsure which level fits.</p>
+            </details>
+            <details>
+                <summary>Are the programs online or instructor-led?</summary>
+                <p>Delivery details are not fixed on this demo site. Use the contact form to discuss the format and options you need.</p>
+            </details>
+            <details>
+                <summary>Does the Learning Lab replace a security audit?</summary>
+                <p>No. The Learning Lab is an educational demonstration. Its activities do not assess your organization or guarantee that it is secure.</p>
+            </details>
+        </div>
+    </div>
+</section>
 <?php require __DIR__ . '/includes/footer.php'; ?>

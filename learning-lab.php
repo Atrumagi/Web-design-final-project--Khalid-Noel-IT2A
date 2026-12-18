@@ -18,8 +18,8 @@ require __DIR__ . '/includes/header.php';
             <p>Your progress is saved in this browser only. No account or personal information needed.</p>
         </div>
         <div class="progress-overview">
-            <div class="progress-count"><strong id="progress-count">0</strong><span>of 3 activities complete</span></div>
-            <div class="progress-track" role="progressbar" aria-label="Activities completed" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0">
+            <div class="progress-count"><strong id="progress-count">0</strong><span>of 4 activities complete</span></div>
+            <div class="progress-track" role="progressbar" aria-label="Activities completed" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0">
                 <span id="progress-fill"></span>
             </div>
             <span class="storage-status" data-storage-status aria-live="polite">Progress is stored locally in this browser.</span>
@@ -27,6 +27,7 @@ require __DIR__ . '/includes/header.php';
                 <span class="achievement-badge" data-badge="career" aria-label="Career Explorer badge, locked"><span aria-hidden="true">⌘</span> Career Explorer</span>
                 <span class="achievement-badge" data-badge="phishing" aria-label="Signal Spotter badge, locked"><span aria-hidden="true">◈</span> Signal Spotter</span>
                 <span class="achievement-badge" data-badge="readiness" aria-label="Readiness Ranger badge, locked"><span aria-hidden="true">⬡</span> Readiness Ranger</span>
+                <span class="achievement-badge" data-badge="knowledge" aria-label="Cyber Know-How badge, locked"><span aria-hidden="true">✦</span> Cyber Know-How</span>
             </div>
         </div>
     </div>
@@ -38,7 +39,7 @@ require __DIR__ . '/includes/header.php';
             <p class="eyebrow"><span></span> Pick your next mission</p>
             <h2>Three quick ways to level up</h2>
         </div>
-        <span class="lab-estimate">About 5 minutes total</span>
+        <span class="lab-estimate">About 8 minutes total</span>
     </div>
 
     <div class="container lab-cards">
@@ -134,6 +135,44 @@ require __DIR__ . '/includes/header.php';
                 <button class="button button-primary" type="button" data-readiness-submit>See my snapshot <span aria-hidden="true">&rarr;</span></button>
             </div>
             <div class="readiness-result" data-readiness-result role="status" hidden></div>
+        </article>
+    </div>
+</section>
+
+<section class="lab-section knowledge-section" aria-labelledby="knowledge-heading">
+    <div class="container lab-section-heading reveal">
+        <div>
+            <p class="eyebrow"><span></span> 04 / Check your instincts</p>
+            <h2 id="knowledge-heading">Quick security knowledge check</h2>
+        </div>
+        <span class="lab-estimate">3 questions · about 3 minutes</span>
+    </div>
+    <div class="container">
+        <article class="knowledge-card reveal" data-knowledge-quiz>
+            <p>Choose the safest response in each situation. Your answers stay in this browser.</p>
+            <div class="knowledge-questions">
+                <fieldset class="knowledge-question" data-knowledge-question data-correct="trusted-channel" data-explanation="Never share one-time codes. Contact support using a number or address you already trust.">
+                    <legend>You receive a sign-in code you did not request. What should you do?</legend>
+                    <label><input type="radio" name="knowledge-code" value="trusted-channel"> Do not share it; contact support through a trusted channel.</label>
+                    <label><input type="radio" name="knowledge-code" value="reply"> Reply to the latest email and provide the code.</label>
+                    <label><input type="radio" name="knowledge-code" value="share"> Send it to someone claiming to be IT.</label>
+                </fieldset>
+                <fieldset class="knowledge-question" data-knowledge-question data-correct="bookmark" data-explanation="Avoid links in unexpected urgent messages. Visit the service using a bookmark or contact details you already know.">
+                    <legend>An email threatens to close your account unless you sign in right now. What is safest?</legend>
+                    <label><input type="radio" name="knowledge-urgent" value="email-link"> Click the email link before the deadline.</label>
+                    <label><input type="radio" name="knowledge-urgent" value="bookmark"> Open the service using a trusted bookmark and check there.</label>
+                    <label><input type="radio" name="knowledge-urgent" value="reply"> Reply with your password to keep the account open.</label>
+                </fieldset>
+                <fieldset class="knowledge-question" data-knowledge-question data-correct="official-update" data-explanation="Install updates through the device's built-in updater or the software provider's official source.">
+                    <legend>How should you install a security update?</legend>
+                    <label><input type="radio" name="knowledge-update" value="attachment"> Use the installer attached to an unexpected email.</label>
+                    <label><input type="radio" name="knowledge-update" value="ignore"> Ignore it until something stops working.</label>
+                    <label><input type="radio" name="knowledge-update" value="official-update"> Use the device's update settings or the official provider.</label>
+                </fieldset>
+            </div>
+            <button class="button button-primary" type="button" data-knowledge-submit>Check my answers <span aria-hidden="true">&rarr;</span></button>
+            <div class="knowledge-result" data-knowledge-result role="status" hidden></div>
+            <button class="text-button knowledge-retry" type="button" data-knowledge-retry hidden>Try again</button>
         </article>
     </div>
 </section>
