@@ -61,6 +61,7 @@ I deployed the website to InfinityFree at [https://sentinelacademy.rf.gd](https:
 | Resource library filters and search | Confirmed categories filter the cards and search can show an empty state |
 | Program comparison and FAQs | Confirmed the responsive table and expandable answers render |
 | Dark/light theme | Confirmed the choice toggles and remains saved after reload |
+| Theme styles on public pages | Checked both palettes across home, About, Programs, Learning Lab, Resources, Contact, Login, and Registration |
 | Security knowledge check | Confirmed missing answers are requested, answer explanations display, and completion updates local progress |
 | PHP syntax for the changed pages and shared header/footer | Passed PHP lint |
 
@@ -88,4 +89,4 @@ I reviewed the changes and tested the site's forms, login, Learning Lab, and hos
 
 The part I found most challenging was getting the hosted version to match the one on my computer. I learned that changing local files does not update the live site by itself, and that a browser can keep using an older cached JavaScript file. I fixed the update and then confirmed that the challenge changed messages on the live site.
 
-Overall, this project helped me practice front-end design, PHP, database integration, and deployment in one website. If I continue working on it, I would add features such as password recovery and more automated testing.
+Overall, this project helped me practice front-end design, PHP, database integration, and deployment in one website. I also learned how cached CSS and JavaScript can make a live site look like it did not update, so I version the asset URLs to prompt browsers to fetch changes. If I continue working on it, I would add features such as password recovery and more automated testing.
